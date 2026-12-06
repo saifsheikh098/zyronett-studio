@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Real Estate Consultant</title>
+<meta name="description" content="Verified residential & commercial properties to buy, sell and rent.">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { forest: { 50:'#f1f6f3', 100:'#dceae1', 600:'#1f5c3f', 700:'#174a32', 800:'#103826', 900:'#0b2a1c' }, gold: '#c9a54c' },
+    fontFamily: { serif: ['Playfair Display','serif'], sans: ['Inter','sans-serif'] }
+  } } };
+</script>
+<style> html{scroll-behavior:smooth} body{-webkit-font-smoothing:antialiased} </style>
+</head>
+<body class="bg-white text-slate-800 font-sans">
+
+<script>
+/* =====================================================================
+   CLIENT CONFIG — Naye dealer ka demo banana ho to SIRF yeh block badlo.
+   ===================================================================== */
+const CONFIG = {
+  brand: "Royal Properties",
+  owner: "Ashish Sharma",
+  city: "Kanpur",
+  areas: "Kakadeo, Pandu Nagar & Kanpur",
+  address: "117/H-1/379 Asthana Bazar, Pandu Nagar, Kakadeo, Kanpur 208005",
+  phone: "+91 7897500605",
+  whatsapp: "917897500605",              // country code + number, no + or spaces
+  rating: "4.9",
+  reviewCount: "69+",
+  heroImage: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1600&q=70&auto=format&fit=crop",
+  listings: [
+    { title: "3 BHK Flat", location: "Kakadeo", area: "1,450 sq ft", price: "₹65 L – ₹85 L", type: "Residential",
+      img: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800&q=70&auto=format&fit=crop" },
+    { title: "Commercial Office Space", location: "Pandu Nagar", area: "800 sq ft", price: "Price on Request", type: "Commercial",
+      img: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=70&auto=format&fit=crop" },
+    { title: "Residential Plot", location: "Kalyanpur", area: "1,200 sq ft", price: "₹30 L – ₹45 L", type: "Plot",
+      img: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&q=70&auto=format&fit=crop" },
+    { title: "Independent House", location: "Swaroop Nagar", area: "2,400 sq ft", price: "Price on Request", type: "Residential",
+      img: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800&q=70&auto=format&fit=crop" }
+  ],
+  services: [
+    ["Residential Buying & Selling", "Verified flats, houses and plots with clear papers."],
+    ["Commercial & Office Leasing", "Shops, showrooms and office spaces on lease."],
+    ["Property Rental Assistance", "Find tenants or the right rented home, fast."],
+    ["Investment Consulting", "Honest advice on where your money grows best."],
+    ["New Construction", "Help with new projects and builder deals."],
+    ["Relocation & Home Loan Support", "Shifting help and easy home loan guidance."]
+  ],
+  reviews: [
+    "Best property dealer in Kanpur. Good service, good nature, good support.",
+    "Extremely reliable and competent services with effective negotiation skills. Thanks to Ashish for his persistence.",
+    "A well reliable & honest property dealer Mr. Ashish Sharma."
+  ]
+};
+/* ===================================================================== */
+</script>
+
+<div id="app"></div>
+
+<script>
+const C = CONFIG;
+const wa = msg => `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(msg)}`;
+const tel = `tel:${C.phone.replace(/\s/g,'')}`;
+const maps = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(C.brand + ', ' + C.address)}`;
+const waIcon = `<svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg>`;
+const icons = ['🏠','🏢','🔑','📈','🏗️','🚚'];
+document.title = `${C.brand} | Property Consultant in ${C.city}`;
+
+document.getElementById('app').innerHTML = `
+<header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+  <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+    <a href="#" class="flex items-center gap-2">
+      <span class="w-9 h-9 rounded-lg bg-forest-800 text-gold font-serif font-bold flex items-center justify-center">${C.brand[0]}</span>
+      <span class="font-serif font-bold text-lg text-forest-900">${C.brand}</span>
+    </a>
+    <a href="${wa(`Hi ${C.brand}, I want to know about available properties.`)}" target="_blank" rel="noopener"
+       class="flex items-center gap-2 bg-forest-700 hover:bg-forest-800 text-white text-sm font-semibold px-4 py-2 rounded-full">${waIcon}<span>WhatsApp Now</span></a>
+  </div>
+</header>
+
+<section class="relative">
+  <img src="${C.heroImage}" alt="" class="absolute inset-0 w-full h-full object-cover">
+  <div class="absolute inset-0 bg-gradient-to-r from-forest-900/95 via-forest-900/80 to-forest-900/40"></div>
+  <div class="relative max-w-6xl mx-auto px-4 py-20 md:py-28 text-white">
+    <span class="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-3 py-1 text-sm font-medium">
+      <span class="text-gold">★ ${C.rating}</span> Google Rating · ${C.reviewCount} Verified Reviews</span>
+    <h1 class="font-serif text-4xl md:text-6xl font-bold leading-tight mt-5 max-w-3xl">Buy, Sell &amp; Rent Verified Properties in ${C.areas}</h1>
+    <p class="text-lg text-forest-100 mt-5 max-w-xl">Residential and commercial deals handled by ${C.owner}, a ${C.rating}★ rated, trusted property consultancy.</p>
+    <div class="flex flex-col sm:flex-row gap-3 mt-8">
+      <a href="${wa(`Hi ${C.brand}, I want to book a site visit.`)}" target="_blank" rel="noopener"
+         class="flex items-center justify-center gap-2 bg-gold hover:brightness-110 text-forest-900 font-bold px-6 py-4 rounded-xl">${waIcon}Book Site Visit (WhatsApp)</a>
+      <a href="${tel}" class="flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/30 font-bold px-6 py-4 rounded-xl">📞 Call Now</a>
+    </div>
+  </div>
+</section>
+
+<section id="listings" class="max-w-6xl mx-auto px-4 py-16">
+  <p class="text-forest-600 font-semibold text-sm uppercase tracking-widest">Featured Listings</p>
+  <h2 class="font-serif text-3xl md:text-4xl font-bold text-forest-900 mt-2">Properties available now</h2>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-10">
+    ${C.listings.map(l => `
+    <div class="rounded-2xl border border-slate-200 overflow-hidden flex flex-col hover:shadow-xl transition">
+      <div class="relative aspect-[4/3]">
+        <img src="${l.img}" alt="${l.title} in ${l.location}" loading="lazy" class="w-full h-full object-cover">
+        <span class="absolute top-3 left-3 bg-white/90 text-forest-800 text-xs font-semibold px-2 py-1 rounded">Sample Listing</span>
+        <span class="absolute top-3 right-3 bg-forest-800 text-white text-xs font-semibold px-2 py-1 rounded">${l.type}</span>
+      </div>
+      <div class="p-5 flex flex-col flex-1">
+        <h3 class="font-bold text-lg text-forest-900">${l.title}</h3>
+        <p class="text-sm text-slate-500">📍 ${l.location}, ${C.city}</p>
+        <div class="flex justify-between text-sm mt-4 py-3 border-y border-slate-100">
+          <span><span class="text-slate-500">Area</span><br><b>${l.area}</b></span>
+          <span class="text-right"><span class="text-slate-500">Price</span><br><b class="text-forest-700">${l.price}</b></span>
+        </div>
+        <a href="${wa(`Hi ${C.brand}, I'm interested in the ${l.title} in ${l.location} (${l.area}). Please share details.`)}" target="_blank" rel="noopener"
+           class="mt-4 flex items-center justify-center gap-2 bg-forest-700 hover:bg-forest-800 text-white font-semibold py-3 rounded-xl text-sm">${waIcon}Inquire on WhatsApp</a>
+      </div>
+    </div>`).join('')}
+  </div>
+</section>
+
+<section class="bg-forest-50">
+  <div class="max-w-6xl mx-auto px-4 py-16">
+    <p class="text-forest-600 font-semibold text-sm uppercase tracking-widest">Our Services</p>
+    <h2 class="font-serif text-3xl md:text-4xl font-bold text-forest-900 mt-2">Everything property, under one roof</h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-10">
+      ${C.services.map((s,i) => `
+      <div class="bg-white rounded-2xl p-6 border border-forest-100">
+        <div class="w-12 h-12 rounded-xl bg-forest-100 flex items-center justify-center text-2xl">${icons[i % icons.length]}</div>
+        <h3 class="font-bold text-forest-900 mt-4">${s[0]}</h3>
+        <p class="text-sm text-slate-600 mt-1">${s[1]}</p>
+      </div>`).join('')}
+    </div>
+  </div>
+</section>
+
+<section class="max-w-6xl mx-auto px-4 py-16">
+  <p class="text-forest-600 font-semibold text-sm uppercase tracking-widest">Verified Client Reviews</p>
+  <h2 class="font-serif text-3xl md:text-4xl font-bold text-forest-900 mt-2"><span class="text-gold">★ ${C.rating}</span> on Google from ${C.reviewCount} reviews</h2>
+  <div class="grid md:grid-cols-3 gap-5 mt-10">
+    ${C.reviews.map(r => `
+    <figure class="rounded-2xl border border-slate-200 p-6">
+      <div class="text-gold text-lg">★★★★★</div>
+      <blockquote class="mt-3 text-slate-700">“${r}”</blockquote>
+      <figcaption class="mt-4 text-xs text-slate-500 font-medium">Google Review</figcaption>
+    </figure>`).join('')}
+  </div>
+</section>
+
+<footer class="bg-forest-900 text-white">
+  <div class="max-w-6xl mx-auto px-4 py-14 grid md:grid-cols-2 gap-10">
+    <div>
+      <h2 class="font-serif text-3xl font-bold">${C.brand}</h2>
+      <p class="text-forest-100 mt-2">${C.owner}, Property Consultant</p>
+      <p class="mt-6 text-forest-100">📍 ${C.address}</p>
+      <p class="mt-2"><a href="${tel}" class="text-gold font-semibold">📞 ${C.phone}</a></p>
+    </div>
+    <div class="flex flex-col gap-3 md:items-end md:justify-center">
+      <a href="${maps}" target="_blank" rel="noopener" class="w-full md:w-72 text-center bg-white text-forest-900 font-bold py-4 rounded-xl">🧭 Get Directions</a>
+      <a href="${wa(`Hi ${C.brand}, I have a property query.`)}" target="_blank" rel="noopener" class="w-full md:w-72 flex items-center justify-center gap-2 bg-gold text-forest-900 font-bold py-4 rounded-xl">${waIcon}Chat on WhatsApp</a>
+      <a href="${tel}" class="w-full md:w-72 text-center border border-white/30 font-bold py-4 rounded-xl">Call Now</a>
+    </div>
+  </div>
+  <p class="text-center text-xs text-forest-100/70 pb-6">© ${new Date().getFullYear()} ${C.brand}. Listings shown are samples.</p>
+</footer>
+
+<a href="${wa(`Hi ${C.brand}, I want to know about available properties.`)}" target="_blank" rel="noopener" aria-label="WhatsApp"
+   class="fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-xl">
+   <span class="scale-125">${waIcon}</span></a>
+`;
+</script>
+</body>
+</html>
