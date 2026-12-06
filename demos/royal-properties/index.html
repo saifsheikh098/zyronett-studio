@@ -6,16 +6,22 @@
 <title>Real Estate Consultant</title>
 <meta name="description" content="Verified residential & commercial properties to buy, sell and rent.">
 <script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
 <script>
   tailwind.config = { theme: { extend: {
-    colors: { forest: { 50:'#f1f6f3', 100:'#dceae1', 600:'#1f5c3f', 700:'#174a32', 800:'#103826', 900:'#0b2a1c' }, gold: '#c9a54c' },
-    fontFamily: { serif: ['Playfair Display','serif'], sans: ['Inter','sans-serif'] }
+    colors: { navy: { 950:'#050d1f', 900:'#0a1a3a', 800:'#10264f', 700:'#173468', 600:'#1f4690', 100:'#dfe7f5', 50:'#f3f6fb' }, sky2:'#8fb3ff', gold:'#d4b46a' },
+    fontFamily: { sans: ['Inter','sans-serif'], accent: ['"Cormorant Garamond"','serif'] }
   } } };
 </script>
-<style> html{scroll-behavior:smooth} body{-webkit-font-smoothing:antialiased} </style>
+<style>
+  html{scroll-behavior:smooth} body{-webkit-font-smoothing:antialiased;letter-spacing:-0.01em}
+  .tint{position:relative;overflow:hidden}
+  .tint::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,26,58,.08),rgba(10,26,58,.35));mix-blend-mode:multiply;pointer-events:none}
+  .tint img{filter:saturate(.75) contrast(1.05)}
+  .no-scrollbar::-webkit-scrollbar{display:none} .no-scrollbar{scrollbar-width:none}
+</style>
 </head>
-<body class="bg-white text-slate-800 font-sans">
+<body class="bg-navy-50 text-navy-950 font-sans">
 
 <script>
 /* =====================================================================
@@ -31,7 +37,12 @@ const CONFIG = {
   whatsapp: "917897500605",              // country code + number, no + or spaces
   rating: "4.9",
   reviewCount: "69+",
-  heroImage: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1600&q=70&auto=format&fit=crop",
+  heroImage: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1800&q=70&auto=format&fit=crop",
+  aboutImages: [
+    "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1000&q=70&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=600&q=70&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=70&auto=format&fit=crop"
+  ],
   listings: [
     { title: "3 BHK Flat", location: "Kakadeo", area: "1,450 sq ft", price: "₹65 L – ₹85 L", type: "Residential",
       img: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800&q=70&auto=format&fit=crop" },
@@ -67,109 +78,119 @@ const wa = msg => `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(msg)}`;
 const tel = `tel:${C.phone.replace(/\s/g,'')}`;
 const maps = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(C.brand + ', ' + C.address)}`;
 const waIcon = `<svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg>`;
-const icons = ['🏠','🏢','🔑','📈','🏗️','🚚'];
+const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4"><path d="M7 17L17 7M9 7h8v8"/></svg>`;
 document.title = `${C.brand} | Property Consultant in ${C.city}`;
 
 document.getElementById('app').innerHTML = `
-<header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
-  <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-    <a href="#" class="flex items-center gap-2">
-      <span class="w-9 h-9 rounded-lg bg-forest-800 text-gold font-serif font-bold flex items-center justify-center">${C.brand[0]}</span>
-      <span class="font-serif font-bold text-lg text-forest-900">${C.brand}</span>
-    </a>
-    <a href="${wa(`Hi ${C.brand}, I want to know about available properties.`)}" target="_blank" rel="noopener"
-       class="flex items-center gap-2 bg-forest-700 hover:bg-forest-800 text-white text-sm font-semibold px-4 py-2 rounded-full">${waIcon}<span>WhatsApp Now</span></a>
-  </div>
-</header>
-
-<section class="relative">
+<div class="p-2 sm:p-3">
+<section class="relative rounded-[28px] overflow-hidden min-h-[88vh] flex flex-col">
   <img src="${C.heroImage}" alt="" class="absolute inset-0 w-full h-full object-cover">
-  <div class="absolute inset-0 bg-gradient-to-r from-forest-900/95 via-forest-900/80 to-forest-900/40"></div>
-  <div class="relative max-w-6xl mx-auto px-4 py-20 md:py-28 text-white">
-    <span class="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-3 py-1 text-sm font-medium">
-      <span class="text-gold">★ ${C.rating}</span> Google Rating · ${C.reviewCount} Verified Reviews</span>
-    <h1 class="font-serif text-4xl md:text-6xl font-bold leading-tight mt-5 max-w-3xl">Buy, Sell &amp; Rent Verified Properties in ${C.areas}</h1>
-    <p class="text-lg text-forest-100 mt-5 max-w-xl">Residential and commercial deals handled by ${C.owner}, a ${C.rating}★ rated, trusted property consultancy.</p>
-    <div class="flex flex-col sm:flex-row gap-3 mt-8">
-      <a href="${wa(`Hi ${C.brand}, I want to book a site visit.`)}" target="_blank" rel="noopener"
-         class="flex items-center justify-center gap-2 bg-gold hover:brightness-110 text-forest-900 font-bold px-6 py-4 rounded-xl">${waIcon}Book Site Visit (WhatsApp)</a>
-      <a href="${tel}" class="flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/30 font-bold px-6 py-4 rounded-xl">📞 Call Now</a>
+  <div class="absolute inset-0 bg-gradient-to-t from-navy-950/95 via-navy-900/55 to-navy-900/30"></div>
+  <header class="relative z-10 flex items-center justify-between px-5 sm:px-10 pt-6">
+    <a href="#" class="text-white font-semibold text-lg tracking-tight">${C.brand}</a>
+    <nav class="hidden md:flex gap-8 text-sm text-white/80"><a href="#about" class="hover:text-white">About</a><a href="#listings" class="hover:text-white">Listings</a><a href="#services" class="hover:text-white">Services</a><a href="#reviews" class="hover:text-white">Reviews</a></nav>
+    <a href="${wa(`Hi ${C.brand}, I want to know about available properties.`)}" target="_blank" rel="noopener"
+       class="flex items-center gap-2 bg-white text-navy-950 text-sm font-semibold pl-4 pr-1.5 py-1.5 rounded-full">WhatsApp Now<span class="w-7 h-7 rounded-full bg-navy-900 text-white flex items-center justify-center">${arrow}</span></a>
+  </header>
+  <div class="relative z-10 mt-auto px-5 sm:px-10 pb-10 sm:pb-14 text-white">
+    <span class="inline-flex items-center gap-2 bg-white/10 backdrop-blur border border-white/20 rounded-full px-3 py-1 text-xs sm:text-sm"><span class="text-gold">★ ${C.rating}</span> Google · ${C.reviewCount} verified reviews</span>
+    <h1 class="text-[40px] leading-[1.05] sm:text-6xl lg:text-7xl font-medium tracking-tight mt-5 max-w-4xl">Discover Your Perfect Property in <span class="font-accent italic text-sky2">${C.city}.</span></h1>
+    <p class="text-white/75 mt-4 max-w-lg">Buy, sell and rent verified residential &amp; commercial properties in ${C.areas}, with a ${C.rating}★ rated, trusted consultancy.</p>
+    <div class="flex flex-col sm:flex-row gap-3 mt-7">
+      <a href="${wa(`Hi ${C.brand}, I want to book a site visit.`)}" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 bg-navy-600 hover:bg-navy-700 font-semibold px-6 py-4 rounded-full">${waIcon}Book Site Visit (WhatsApp)</a>
+      <a href="${tel}" class="flex items-center justify-center gap-2 bg-white/10 backdrop-blur border border-white/30 hover:bg-white/20 font-semibold px-6 py-4 rounded-full">Call Now</a>
+    </div>
+  </div>
+</section>
+</div>
+
+<section id="about" class="max-w-6xl mx-auto px-5 py-16 sm:py-24">
+  <div class="grid lg:grid-cols-2 gap-8 lg:gap-12">
+    <div>
+      <h2 class="text-3xl sm:text-4xl font-medium tracking-tight max-w-sm">Your Trusted Partner in <span class="font-accent italic text-navy-600">Real Estate</span></h2>
+      <div class="tint rounded-[28px] mt-8 aspect-[4/3]"><img src="${C.aboutImages[0]}" alt="" class="w-full h-full object-cover" loading="lazy"></div>
+    </div>
+    <div class="flex flex-col">
+      <div class="grid grid-cols-2 gap-4">
+        <div class="tint rounded-[24px] aspect-[4/5]"><img src="${C.aboutImages[1]}" alt="" class="w-full h-full object-cover" loading="lazy"></div>
+        <div class="tint rounded-[24px] aspect-[4/5]"><img src="${C.aboutImages[2]}" alt="" class="w-full h-full object-cover" loading="lazy"></div>
+      </div>
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-navy-600 mt-8">About Us</p>
+      <p class="text-sm text-navy-900/70 mt-3 leading-relaxed">${C.brand} is led by ${C.owner}, helping families and businesses buy, sell and rent the right property in ${C.areas}. Every listing is checked, every deal handled personally.</p>
+      <p class="text-2xl sm:text-3xl font-medium tracking-tight mt-6 leading-snug">Verified listings, honest prices and expert guidance, <span class="text-navy-600">all in one place.</span></p>
     </div>
   </div>
 </section>
 
-<section id="listings" class="max-w-6xl mx-auto px-4 py-16">
-  <p class="text-forest-600 font-semibold text-sm uppercase tracking-widest">Featured Listings</p>
-  <h2 class="font-serif text-3xl md:text-4xl font-bold text-forest-900 mt-2">Properties available now</h2>
-  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-10">
-    ${C.listings.map(l => `
-    <div class="rounded-2xl border border-slate-200 overflow-hidden flex flex-col hover:shadow-xl transition">
-      <div class="relative aspect-[4/3]">
-        <img src="${l.img}" alt="${l.title} in ${l.location}" loading="lazy" class="w-full h-full object-cover">
-        <span class="absolute top-3 left-3 bg-white/90 text-forest-800 text-xs font-semibold px-2 py-1 rounded">Sample Listing</span>
-        <span class="absolute top-3 right-3 bg-forest-800 text-white text-xs font-semibold px-2 py-1 rounded">${l.type}</span>
-      </div>
-      <div class="p-5 flex flex-col flex-1">
-        <h3 class="font-bold text-lg text-forest-900">${l.title}</h3>
-        <p class="text-sm text-slate-500">📍 ${l.location}, ${C.city}</p>
-        <div class="flex justify-between text-sm mt-4 py-3 border-y border-slate-100">
-          <span><span class="text-slate-500">Area</span><br><b>${l.area}</b></span>
-          <span class="text-right"><span class="text-slate-500">Price</span><br><b class="text-forest-700">${l.price}</b></span>
+<section id="listings" class="bg-navy-950 text-white rounded-[28px] mx-2 sm:mx-3 py-16 sm:py-20">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="flex items-end justify-between gap-4">
+      <h2 class="text-3xl sm:text-4xl font-medium tracking-tight">Explore Our <span class="font-accent italic text-sky2">Best Listings</span></h2>
+      <span class="text-sm text-white/60 shrink-0">(${String(C.listings.length).padStart(2,'0')}) Featured</span>
+    </div>
+    <div class="flex gap-4 overflow-x-auto no-scrollbar snap-x snap-mandatory mt-10 -mx-5 px-5 pb-2">
+      ${C.listings.map(l => `
+      <div class="relative snap-start shrink-0 w-[82%] sm:w-[46%] lg:w-[31%] aspect-[3/4] rounded-[26px] overflow-hidden tint">
+        <img src="${l.img}" alt="${l.title} in ${l.location}" loading="lazy" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-navy-950/95 via-navy-950/30 to-transparent z-[1]"></div>
+        <div class="absolute top-4 left-4 right-4 flex flex-wrap gap-2 z-[2] text-xs font-medium">
+          <span class="bg-white/90 text-navy-950 px-3 py-1 rounded-full">Sample Listing</span>
+          <span class="bg-white/90 text-navy-950 px-3 py-1 rounded-full">${l.type}</span>
         </div>
-        <a href="${wa(`Hi ${C.brand}, I'm interested in the ${l.title} in ${l.location} (${l.area}). Please share details.`)}" target="_blank" rel="noopener"
-           class="mt-4 flex items-center justify-center gap-2 bg-forest-700 hover:bg-forest-800 text-white font-semibold py-3 rounded-xl text-sm">${waIcon}Inquire on WhatsApp</a>
-      </div>
-    </div>`).join('')}
-  </div>
-</section>
-
-<section class="bg-forest-50">
-  <div class="max-w-6xl mx-auto px-4 py-16">
-    <p class="text-forest-600 font-semibold text-sm uppercase tracking-widest">Our Services</p>
-    <h2 class="font-serif text-3xl md:text-4xl font-bold text-forest-900 mt-2">Everything property, under one roof</h2>
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-10">
-      ${C.services.map((s,i) => `
-      <div class="bg-white rounded-2xl p-6 border border-forest-100">
-        <div class="w-12 h-12 rounded-xl bg-forest-100 flex items-center justify-center text-2xl">${icons[i % icons.length]}</div>
-        <h3 class="font-bold text-forest-900 mt-4">${s[0]}</h3>
-        <p class="text-sm text-slate-600 mt-1">${s[1]}</p>
+        <div class="absolute bottom-0 inset-x-0 p-5 z-[2]">
+          <h3 class="text-xl font-medium">${l.title} in ${l.location}</h3>
+          <p class="text-sm text-white/70 mt-1">${l.area} &nbsp;|&nbsp; ${l.price}</p>
+          <a href="${wa(`Hi ${C.brand}, I'm interested in the ${l.title} in ${l.location} (${l.area}). Please share details.`)}" target="_blank" rel="noopener"
+             class="mt-4 flex items-center justify-center gap-2 bg-white text-navy-950 font-semibold py-3 rounded-full text-sm">${waIcon}Inquire on WhatsApp</a>
+        </div>
       </div>`).join('')}
     </div>
   </div>
 </section>
 
-<section class="max-w-6xl mx-auto px-4 py-16">
-  <p class="text-forest-600 font-semibold text-sm uppercase tracking-widest">Verified Client Reviews</p>
-  <h2 class="font-serif text-3xl md:text-4xl font-bold text-forest-900 mt-2"><span class="text-gold">★ ${C.rating}</span> on Google from ${C.reviewCount} reviews</h2>
-  <div class="grid md:grid-cols-3 gap-5 mt-10">
+<section id="services" class="max-w-6xl mx-auto px-5 py-16 sm:py-24">
+  <h2 class="text-3xl sm:text-4xl font-medium tracking-tight">Everything property, <span class="font-accent italic text-navy-600">under one roof</span></h2>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-10">
+    ${C.services.map((s,i) => `
+    <div class="bg-white rounded-[22px] p-6 border border-navy-100 hover:border-navy-600 transition">
+      <span class="text-sm font-semibold text-navy-600">${String(i+1).padStart(2,'0')}</span>
+      <h3 class="font-semibold text-lg mt-3">${s[0]}</h3>
+      <p class="text-sm text-navy-900/65 mt-1">${s[1]}</p>
+    </div>`).join('')}
+  </div>
+</section>
+
+<section id="reviews" class="max-w-6xl mx-auto px-5 pb-16 sm:pb-24">
+  <h2 class="text-3xl sm:text-4xl font-medium tracking-tight"><span class="text-gold">★ ${C.rating}</span> on Google, <span class="font-accent italic text-navy-600">${C.reviewCount} reviews</span></h2>
+  <div class="grid md:grid-cols-3 gap-4 mt-10">
     ${C.reviews.map(r => `
-    <figure class="rounded-2xl border border-slate-200 p-6">
-      <div class="text-gold text-lg">★★★★★</div>
-      <blockquote class="mt-3 text-slate-700">“${r}”</blockquote>
-      <figcaption class="mt-4 text-xs text-slate-500 font-medium">Google Review</figcaption>
+    <figure class="bg-navy-900 text-white rounded-[22px] p-7 flex flex-col">
+      <div class="text-gold">★★★★★</div>
+      <blockquote class="mt-4 text-white/90 leading-relaxed flex-1">“${r}”</blockquote>
+      <figcaption class="mt-5 text-xs text-white/50 uppercase tracking-widest">Google Review</figcaption>
     </figure>`).join('')}
   </div>
 </section>
 
-<footer class="bg-forest-900 text-white">
-  <div class="max-w-6xl mx-auto px-4 py-14 grid md:grid-cols-2 gap-10">
+<footer class="bg-navy-950 text-white rounded-t-[28px] mx-2 sm:mx-3">
+  <div class="max-w-6xl mx-auto px-5 py-14 grid md:grid-cols-2 gap-10">
     <div>
-      <h2 class="font-serif text-3xl font-bold">${C.brand}</h2>
-      <p class="text-forest-100 mt-2">${C.owner}, Property Consultant</p>
-      <p class="mt-6 text-forest-100">📍 ${C.address}</p>
-      <p class="mt-2"><a href="${tel}" class="text-gold font-semibold">📞 ${C.phone}</a></p>
+      <h2 class="text-3xl sm:text-4xl font-medium tracking-tight">Let's find your <span class="font-accent italic text-sky2">next address.</span></h2>
+      <p class="text-white/60 mt-3">${C.brand} · ${C.owner}, Property Consultant</p>
+      <p class="mt-6 text-white/80">${C.address}</p>
+      <p class="mt-2"><a href="${tel}" class="text-sky2 font-semibold">${C.phone}</a></p>
     </div>
     <div class="flex flex-col gap-3 md:items-end md:justify-center">
-      <a href="${maps}" target="_blank" rel="noopener" class="w-full md:w-72 text-center bg-white text-forest-900 font-bold py-4 rounded-xl">🧭 Get Directions</a>
-      <a href="${wa(`Hi ${C.brand}, I have a property query.`)}" target="_blank" rel="noopener" class="w-full md:w-72 flex items-center justify-center gap-2 bg-gold text-forest-900 font-bold py-4 rounded-xl">${waIcon}Chat on WhatsApp</a>
-      <a href="${tel}" class="w-full md:w-72 text-center border border-white/30 font-bold py-4 rounded-xl">Call Now</a>
+      <a href="${wa(`Hi ${C.brand}, I have a property query.`)}" target="_blank" rel="noopener" class="w-full md:w-72 flex items-center justify-center gap-2 bg-navy-600 font-semibold py-4 rounded-full">${waIcon}Chat on WhatsApp</a>
+      <a href="${maps}" target="_blank" rel="noopener" class="w-full md:w-72 text-center bg-white text-navy-950 font-semibold py-4 rounded-full">Get Directions</a>
+      <a href="${tel}" class="w-full md:w-72 text-center border border-white/25 font-semibold py-4 rounded-full">Call Now</a>
     </div>
   </div>
-  <p class="text-center text-xs text-forest-100/70 pb-6">© ${new Date().getFullYear()} ${C.brand}. Listings shown are samples.</p>
+  <p class="text-center text-xs text-white/40 pb-6">© ${new Date().getFullYear()} ${C.brand}. Listings shown are samples.</p>
 </footer>
 
 <a href="${wa(`Hi ${C.brand}, I want to know about available properties.`)}" target="_blank" rel="noopener" aria-label="WhatsApp"
-   class="fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-xl">
+   class="fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-xl shadow-navy-950/30">
    <span class="scale-125">${waIcon}</span></a>
 `;
 </script>
