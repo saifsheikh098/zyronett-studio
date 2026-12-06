@@ -6,7 +6,7 @@
 <title>Real Estate Consultant</title>
 <meta name="description" content="Verified residential & commercial properties to buy, sell and rent.">
 <script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 <script>
   tailwind.config = { theme: { extend: {
     colors: { navy: { 950:'#050d1f', 900:'#0a1a3a', 800:'#10264f', 700:'#173468', 600:'#1f4690', 100:'#dfe7f5', 50:'#f3f6fb' }, sky2:'#8fb3ff', gold:'#d4b46a' },
@@ -87,10 +87,16 @@ document.getElementById('app').innerHTML = `
   <img src="${C.heroImage}" alt="" class="absolute inset-0 w-full h-full object-cover">
   <div class="absolute inset-0 bg-gradient-to-t from-navy-950/95 via-navy-900/55 to-navy-900/30"></div>
   <header class="relative z-10 flex items-center justify-between px-5 sm:px-10 pt-6">
-    <a href="#" class="text-white font-semibold text-lg tracking-tight">${C.brand}</a>
+    <a href="#" class="flex items-center gap-3">
+      <span class="w-11 h-11 rounded-full border border-gold/70 bg-navy-950/40 backdrop-blur flex items-center justify-center font-accent not-italic font-semibold text-2xl text-gold" style="font-style:normal">${C.brand[0]}</span>
+      <span class="leading-none">
+        <span class="block font-accent font-semibold text-white text-[22px] tracking-[0.18em] uppercase" style="font-style:normal">${C.brand.split(' ')[0]}</span>
+        <span class="block text-[9px] tracking-[0.42em] uppercase text-gold/90 mt-1">${C.brand.split(' ').slice(1).join(' ') || 'Real Estate'} · ${C.city}</span>
+      </span>
+    </a>
     <nav class="hidden md:flex gap-8 text-sm text-white/80"><a href="#about" class="hover:text-white">About</a><a href="#listings" class="hover:text-white">Listings</a><a href="#services" class="hover:text-white">Services</a><a href="#reviews" class="hover:text-white">Reviews</a></nav>
     <a href="${wa(`Hi ${C.brand}, I want to know about available properties.`)}" target="_blank" rel="noopener"
-       class="flex items-center gap-2 bg-white text-navy-950 text-sm font-semibold pl-4 pr-1.5 py-1.5 rounded-full">WhatsApp Now<span class="w-7 h-7 rounded-full bg-navy-900 text-white flex items-center justify-center">${arrow}</span></a>
+       aria-label="WhatsApp" class="flex items-center gap-2 border border-white/25 bg-white/10 backdrop-blur text-white text-xs font-medium p-2.5 md:px-4 md:py-2 rounded-full hover:bg-white/20">${waIcon}<span class="hidden md:inline">WhatsApp</span></a>
   </header>
   <div class="relative z-10 mt-auto px-5 sm:px-10 pb-10 sm:pb-14 text-white">
     <span class="inline-flex items-center gap-2 bg-white/10 backdrop-blur border border-white/20 rounded-full px-3 py-1 text-xs sm:text-sm"><span class="text-gold">★ ${C.rating}</span> Google · ${C.reviewCount} verified reviews</span>
