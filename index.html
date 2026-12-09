@@ -146,7 +146,7 @@
     .wa-float svg{width:26px;height:26px}
     .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
     .reveal.in{opacity:1;transform:none}
-    @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.ring,.orb,.orb span,.toast,.bars i{animation:none}html{scroll-behavior:auto}}
+    @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.lg,.lg img,.lg::after,.ln,.ring,.orb,.orb span,.toast,.bars i{animation:none}html{scroll-behavior:auto}}
     .laptop{position:relative}
     .mock{aspect-ratio:16/9;background:radial-gradient(circle at 75% 55%,rgba(163,230,53,.18),transparent 55%),#07080a;padding:3% 4%;text-align:left;display:flex;flex-direction:column}
     .mnav{display:flex;align-items:center;gap:4%;font-size:clamp(7px,1.3vw,12px);color:var(--muted);font-weight:600}
@@ -174,13 +174,22 @@
     @keyframes grow{from{transform:scaleY(.6)}to{transform:scaleY(1)}}
     .bars i{transform-origin:bottom}
     @media(max-width:520px){.toast{padding:7px 10px;font-size:10px}.toast b{font-size:11px}.toast small{font-size:9.5px}.tw{width:22px;height:22px}.t1{left:0;top:-14%}.t2{right:0;bottom:-6%}.bars{height:24px}}
+    .lg{position:relative;display:block;width:38px;height:38px;border-radius:10px;padding:2px;background:conic-gradient(from 0deg,var(--lime),transparent 40%,var(--lime2) 60%,transparent 85%,var(--lime));animation:spin 4s linear infinite}
+    .lg img{width:100%;height:100%;border-radius:8px;animation:spin 4s linear infinite reverse}
+    .lg::after{content:"";position:absolute;inset:-6px;border-radius:14px;background:radial-gradient(circle,rgba(163,230,53,.35),transparent 70%);z-index:-1;animation:pulse 2.6s ease-in-out infinite}
+    @keyframes pulse{50%{opacity:.3;transform:scale(.9)}}
+    .lt{display:flex;flex-direction:column;line-height:1}
+    .ln{background:linear-gradient(90deg,#fff 0%,#fff 40%,var(--lime) 50%,#fff 60%,#fff 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3.5s linear infinite}
+    .ln b{color:var(--lime);-webkit-text-fill-color:var(--lime)}
+    .lt small{font-size:9.5px;letter-spacing:3.5px;text-transform:uppercase;color:var(--lime);font-weight:700;margin-top:4px}
+    @keyframes shine{from{background-position:100% 0}to{background-position:-150% 0}}
   </style>
 </head>
 <body>
 
   <header>
     <div class="container nav">
-      <a href="#" class="logo"><img src="logo.png" alt="ZyroNett Studio"><span>ZyroNett<b>.</b></span></a>
+      <a href="#" class="logo"><span class="lg"><img src="logo.png" alt="ZyroNett Studio"></span><span class="lt"><span class="ln">ZyroNett<b>.</b></span><small>Studio</small></span></a>
       <nav class="nav-links"><a href="#work">Work</a><a href="#reels">Reels</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
       <div class="nav-right">
         <a class="pill" target="_blank" rel="noopener" href="https://wa.me/916391434871?text=Hi%20ZyroNett%20Studio%2C%20I%20want%20a%20website%20for%20my%20business.">WhatsApp us</a>
