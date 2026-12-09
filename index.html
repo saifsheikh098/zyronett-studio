@@ -3,460 +3,275 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>ZyroNett Studio — Lead-Capture Websites & Property Reels</title>
-  <meta name="description" content="ZyroNett Studio builds fast lead-capture websites for realtors, builders and local businesses, with property reel editing as an add-on. Websites from ₹3,999 one-time.">
-  <meta property="og:title" content="ZyroNett Studio — Lead-Capture Websites & Property Reels">
-  <meta property="og:description" content="Fast, mobile-first websites with WhatsApp lead capture, plus clean property reels.">
-  <meta property="og:image" content="https://zyronettstudio.online/After-1.jpg">
+  <title>ZyroNett Studio | Websites That Build Your Business</title>
+  <meta name="description" content="ZyroNett Studio builds fast, mobile-first websites with WhatsApp lead capture for local businesses. Plans from ₹7,996. Free sample before you pay.">
+  <meta property="og:title" content="ZyroNett Studio | Websites That Build Your Business">
+  <meta property="og:description" content="Fast, mobile-first websites with WhatsApp lead capture. Free sample before you pay.">
+  <meta property="og:image" content="https://zyronettstudio.online/project-royal-properties.jpg">
   <link rel="icon" href="logo.png">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg: #070709;
-      --card: #111115;
-      --card-2: #16161c;
-      --border: rgba(255, 255, 255, 0.08);
-      --lime: #a3e635;
-      --lime-glow: rgba(163, 230, 53, 0.15);
-      --text: #f4f4f5;
-      --muted: #a1a1aa;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
-    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-    body { background: var(--bg); color: var(--text); line-height: 1.55; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
-    a { color: inherit; text-decoration: none; }
-    img { max-width: 100%; display: block; }
-    .container { width: 100%; max-width: 1160px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
+    :root{--bg:#050506;--card:#0f1011;--border:rgba(255,255,255,.08);--lime:#a3e635;--lime2:#4ade80;--glow:rgba(163,230,53,.18);--text:#f4f4f5;--muted:#a1a1aa}
+    *{box-sizing:border-box;margin:0;padding:0;font-family:'Plus Jakarta Sans',sans-serif}
+    html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+    body{background:var(--bg);color:var(--text);line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none} img{max-width:100%;display:block}
+    .container{width:100%;max-width:1160px;margin:0 auto;padding:0 20px}
+    .g{background:linear-gradient(100deg,var(--lime) 10%,var(--lime2) 60%,#5eead4 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 
-    /* ---------- Header ---------- */
-    header { position: sticky; top: 0; z-index: 100; background: rgba(7,7,9,0.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
-    .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
-    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; min-width: 0; }
-    .logo img { height: 34px; width: 34px; border-radius: 8px; object-fit: cover; }
-    .logo b { color: var(--lime); }
-    .logo span { white-space: nowrap; }
-    .nav-links { display: none; gap: 26px; font-size: 13.5px; font-weight: 600; color: var(--muted); }
-    .nav-links a:hover { color: var(--text); }
-    .nav-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-    .pill { background: var(--lime); color: #070709; padding: 9px 18px; border-radius: 99px; font-weight: 800; font-size: 13px; white-space: nowrap; transition: transform .2s, box-shadow .2s; }
-    .pill:hover { transform: translateY(-1px); box-shadow: 0 6px 24px var(--lime-glow); }
-    @media (max-width: 600px) { .nav-right .pill { display: none; } }
-    .menu-btn { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--border); background: transparent; color: var(--text); font-size: 18px; cursor: pointer; }
-    .mobile-nav { display: none; flex-direction: column; padding: 8px 20px 18px; border-top: 1px solid var(--border); }
-    .mobile-nav a { padding: 12px 0; font-weight: 700; color: var(--muted); border-bottom: 1px solid var(--border); }
-    .mobile-nav.open { display: flex; }
-    @media (min-width: 860px) { .nav-links { display: flex; } .menu-btn, .mobile-nav { display: none !important; } }
+    header{position:sticky;top:0;z-index:100;background:rgba(5,5,6,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+    .nav{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+    .logo img{height:34px;width:34px;border-radius:8px;object-fit:cover}
+    .logo b{color:var(--lime)}
+    .nav-links{display:none;gap:28px;font-size:14px;font-weight:600;color:var(--muted)}
+    .nav-links a:hover{color:var(--lime)}
+    .nav-right{display:flex;align-items:center;gap:10px}
+    .pill{background:var(--lime);color:#050506;padding:9px 18px;border-radius:99px;font-weight:800;font-size:13px;transition:transform .2s,box-shadow .2s}
+    .pill:hover{transform:translateY(-1px);box-shadow:0 6px 24px var(--glow)}
+    @media(max-width:600px){.nav-right .pill{display:none}}
+    .menu-btn{width:40px;height:40px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--text);font-size:18px;cursor:pointer}
+    .mobile-nav{display:none;flex-direction:column;padding:8px 20px 18px;border-top:1px solid var(--border)}
+    .mobile-nav a{padding:12px 0;font-weight:700;color:var(--muted);border-bottom:1px solid var(--border)}
+    .mobile-nav.open{display:flex}
+    @media(min-width:860px){.nav-links{display:flex}.menu-btn,.mobile-nav{display:none!important}}
 
-    /* ---------- Hero ---------- */
-    .hero { position: relative; padding-top: 48px; padding-bottom: 40px; overflow: hidden; }
-    .hero::before { content: ""; position: absolute; top: -120px; right: -160px; width: 520px; height: 520px; background: radial-gradient(circle, rgba(163,230,53,0.14), transparent 65%); pointer-events: none; }
-    .hero-grid { display: grid; gap: 36px; align-items: center; }
-    .badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 99px; border: 1px solid rgba(163,230,53,0.3); background: rgba(163,230,53,0.06); color: var(--lime); font-size: 12px; font-weight: 700; margin-bottom: 18px; }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 10px var(--lime); }
-    h1 { font-size: clamp(34px, 7vw, 60px); line-height: 1.08; font-weight: 800; letter-spacing: -1px; margin-bottom: 18px; }
-    h1 span, h2 span { color: var(--lime); }
-    .lead { color: var(--muted); font-size: clamp(15px, 2.2vw, 17.5px); max-width: 600px; margin-bottom: 26px; }
-    .btns { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
-    @media (min-width: 480px) { .btns { flex-direction: row; flex-wrap: wrap; } }
-    .btn { display: inline-block; text-align: center; padding: 15px 24px; border-radius: 12px; font-weight: 800; font-size: 14px; transition: transform .2s, box-shadow .2s, background .2s; }
-    .btn-lime { background: var(--lime); color: #070709; }
-    .btn-lime:hover { transform: translateY(-2px); box-shadow: 0 10px 30px var(--lime-glow); }
-    .btn-ghost { background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: #fff; }
-    .btn-ghost:hover { background: rgba(255,255,255,0.09); }
-    .note { font-size: 12.5px; color: var(--muted); }
-    @media (min-width: 900px) { .hero { padding-top: 80px; padding-bottom: 8px; } .hero h1 { max-width: 860px; } }
+    .hero{position:relative;text-align:center;padding:64px 0 30px;overflow:hidden}
+    .hero::before{content:"";position:absolute;left:50%;top:38%;width:760px;height:760px;transform:translateX(-50%);background:radial-gradient(circle,rgba(163,230,53,.22),transparent 60%);pointer-events:none;filter:blur(10px)}
+    .ring{position:absolute;border-radius:50%;border:26px solid transparent;border-top-color:rgba(163,230,53,.55);border-right-color:rgba(74,222,128,.25);filter:blur(3px);opacity:.55;pointer-events:none;animation:spin 18s linear infinite}
+    .ring.r1{width:520px;height:520px;left:-200px;top:180px}
+    .ring.r2{width:440px;height:440px;right:-170px;top:90px;animation-direction:reverse;animation-duration:24s}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .hero>*{position:relative}
+    .k{font-size:clamp(22px,4vw,34px);font-weight:700;display:inline-flex;gap:10px;align-items:center}
+    .k i{color:var(--lime);font-style:normal}
+    h1{font-size:clamp(58px,15vw,140px);line-height:.95;font-weight:800;letter-spacing:-3px;margin:6px 0 8px}
+    .k2{font-size:clamp(22px,4.4vw,40px);font-weight:600}
+    .k2 b{font-weight:800}
+    .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:26px 0 30px}
+    .chip{display:flex;align-items:center;gap:8px;padding:9px 16px;border:1px solid rgba(163,230,53,.45);border-radius:10px;background:rgba(163,230,53,.05);font-size:12.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase}
+    .chip svg{width:16px;height:16px;color:var(--lime)}
+    .btns{display:flex;flex-direction:column;gap:12px;justify-content:center}
+    @media(min-width:480px){.btns{flex-direction:row;flex-wrap:wrap}}
+    .btn{display:inline-block;text-align:center;padding:15px 26px;border-radius:12px;font-weight:800;font-size:14px;transition:transform .2s,box-shadow .2s,background .2s}
+    .btn-lime{background:var(--lime);color:#050506}
+    .btn-lime:hover{transform:translateY(-2px);box-shadow:0 10px 30px var(--glow)}
+    .btn-ghost{background:rgba(255,255,255,.05);border:1px solid var(--border);color:#fff}
+    .btn-ghost:hover{background:rgba(255,255,255,.09)}
+    .note{font-size:12.5px;color:var(--muted);margin-top:14px}
+    .laptop{max-width:820px;margin:48px auto 0;perspective:1400px}
+    .screen{background:#111;border:10px solid #1b1c1e;border-bottom-width:14px;border-radius:18px 18px 6px 6px;overflow:hidden;box-shadow:0 30px 80px rgba(163,230,53,.18),0 0 0 1px rgba(255,255,255,.06);transform:rotateX(8deg);transform-origin:bottom}
+    .screen img{width:100%;aspect-ratio:16/9;object-fit:cover}
+    .base{height:14px;margin:0 -6%;background:linear-gradient(#2a2b2e,#141516);border-radius:0 0 16px 16px}
 
-    /* ---------- Strip ---------- */
-    .strip { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: #0b0b0e; }
-    .strip-row { display: grid; grid-template-columns: repeat(2, 1fr); }
-    .strip-item { padding: 16px 10px; line-height: 1.3; text-align: center; border-right: 1px solid var(--border); }
-    .strip-item:nth-child(2n) { border-right: none; }
-    .strip-item b { display: block; font-size: 20px; font-weight: 800; color: var(--lime); }
-    .strip-item span { display: block; margin-top: 4px; font-size: 12px; color: var(--muted); font-weight: 600; }
-    @media (min-width: 768px) { .strip-row { grid-template-columns: repeat(4, 1fr); } .strip-item:nth-child(2n) { border-right: 1px solid var(--border); } .strip-item:last-child { border-right: none; } }
+    section{padding-top:84px}
+    h2{font-size:clamp(28px,5vw,44px);font-weight:800;line-height:1.12;letter-spacing:-.6px;text-align:center}
+    .sub{color:var(--muted);font-size:15px;margin:10px auto 34px;max-width:560px;text-align:center}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:22px;transition:border-color .25s,transform .25s}
+    .card:hover{border-color:rgba(163,230,53,.35)}
 
-    /* ---------- Sections ---------- */
-    section { padding-top: 72px; padding-bottom: 8px; }
-    .tag { color: var(--lime); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.4px; margin-bottom: 8px; display: block; }
-    h2 { font-size: clamp(26px, 5vw, 40px); font-weight: 800; line-height: 1.15; letter-spacing: -0.5px; }
-    .sub { color: var(--muted); font-size: 14.5px; margin-top: 10px; margin-bottom: 32px; max-width: 620px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 22px; transition: border-color .25s, transform .25s; }
-    .card:hover { border-color: rgba(163,230,53,0.3); }
+    .projects{display:grid;gap:20px}
+    @media(min-width:760px){.projects{grid-template-columns:repeat(2,1fr)}}
+    @media(min-width:1000px){.projects{grid-template-columns:repeat(3,1fr)}}
+    .proj{padding:12px;display:flex;flex-direction:column}
+    .proj:hover{transform:translateY(-4px)}
+    .proj-img{aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--border);margin-bottom:14px;background:#000}
+    .proj-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+    .proj:hover .proj-img img{transform:scale(1.04)}
+    .proj-meta{padding:0 6px 6px;flex:1;display:flex;flex-direction:column}
+    .kind{font-size:12px;color:var(--lime);font-weight:700}
+    .proj-meta h3{font-size:18px;font-weight:800;margin:2px 0 8px}
+    .proj-meta p{font-size:13.5px;color:var(--muted);margin-bottom:16px;flex:1}
+    .proj .btn{padding:12px 18px;font-size:13px}
 
-    /* ---------- Reels ---------- */
-    .reels { display: grid; grid-template-columns: 1fr; gap: 20px; }
-    @media (min-width: 640px) { .reels { grid-template-columns: repeat(2, 1fr); } }
-    @media (min-width: 960px) { .reels { grid-template-columns: repeat(3, 1fr); } }
-    .reel { padding: 12px; }
-    .reel-frame { position: relative; aspect-ratio: 9/16; width: 100%; border-radius: 14px; overflow: hidden; background: #0b0b0e; border: 1px solid var(--border); margin-bottom: 14px; }
-    .reel-frame iframe, .reel-frame video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; background: #000; }
-    .reel-empty { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; padding: 24px; background: radial-gradient(circle at 50% 35%, rgba(163,230,53,0.10), transparent 60%), #0e0e12; transition: background .25s; }
-    .reel-empty:hover { background: radial-gradient(circle at 50% 35%, rgba(163,230,53,0.16), transparent 65%), #111116; }
-    .play { width: 58px; height: 58px; border-radius: 50%; border: 2px solid var(--lime); display: flex; align-items: center; justify-content: center; color: var(--lime); font-size: 20px; padding-left: 4px; }
-    .reel-empty p { font-size: 13px; color: var(--text); font-weight: 700; }
-    .reel-empty span { font-size: 12px; color: var(--lime); font-weight: 600; }
-    .reel-meta { padding: 0 6px 6px; }
-    .reel-meta h3 { font-size: 16.5px; font-weight: 800; margin: 2px 0 6px; }
-    .reel-meta p { font-size: 13px; color: var(--muted); }
+    .reels{display:grid;gap:20px;max-width:380px;margin:0 auto}
+    .reel{padding:12px}
+    .reel-frame{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--border);margin-bottom:14px}
+    .reel-frame iframe,.reel-frame video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+    .reel-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+    .play{width:58px;height:58px;border-radius:50%;border:2px solid var(--lime);display:flex;align-items:center;justify-content:center;color:var(--lime)}
+    .reel-meta{padding:0 6px 6px}
+    .reel-meta .tag{display:none}
+    .reel-meta h3{font-size:16.5px;font-weight:800;margin-bottom:4px}
+    .reel-meta p{font-size:13px;color:var(--muted)}
+    .ba-card{max-width:820px;margin:24px auto 0;padding:12px}
+    .ba-wrap{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;user-select:none;touch-action:pan-y;background:#000}
+    .ba-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .ba-before{clip-path:inset(0 50% 0 0)}
+    .ba-line{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--lime);transform:translateX(-1px);pointer-events:none}
+    .ba-knob{position:absolute;top:50%;left:50%;width:42px;height:42px;border-radius:50%;background:var(--lime);color:#050506;font-weight:800;display:flex;align-items:center;justify-content:center;transform:translate(-50%,-50%);box-shadow:0 0 0 6px rgba(163,230,53,.2);pointer-events:none}
+    .ba-label{position:absolute;top:12px;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:800;background:rgba(5,5,6,.75)}
+    .ba-label.l{left:12px}.ba-label.r{right:12px;color:var(--lime)}
+    .ba-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
 
-    /* ---------- Before / After ---------- */
-    .ba { display: grid; gap: 26px; align-items: center; }
-    @media (min-width: 860px) { .ba { grid-template-columns: 1.2fr 1fr; } }
-    .ba-wrap { position: relative; aspect-ratio: 16/9; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); user-select: none; touch-action: pan-y; background: #000; }
-    .ba-wrap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .ba-before { clip-path: inset(0 50% 0 0); }
-    .ba-line { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: var(--lime); transform: translateX(-1px); pointer-events: none; }
-    .ba-knob { position: absolute; top: 50%; left: 50%; width: 42px; height: 42px; border-radius: 50%; background: var(--lime); color: #070709; font-weight: 800; display: flex; align-items: center; justify-content: center; transform: translate(-50%, -50%); box-shadow: 0 0 0 6px rgba(163,230,53,0.2); pointer-events: none; font-size: 14px; }
-    .ba-label { position: absolute; top: 12px; padding: 5px 10px; border-radius: 8px; font-size: 11px; font-weight: 800; background: rgba(7,7,9,0.75); border: 1px solid var(--border); }
-    .ba-label.l { left: 12px; } .ba-label.r { right: 12px; color: var(--lime); }
-    .ba-range { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
-    .box { padding: 14px 16px; border-radius: 12px; font-size: 13.5px; color: #e4e4e7; margin-bottom: 12px; }
-    .box strong { display: block; margin-bottom: 4px; }
-    .box.bad { background: rgba(239,68,68,0.05); border: 1px solid rgba(239,68,68,0.2); }
-    .box.bad strong { color: #f87171; }
-    .box.good { background: rgba(163,230,53,0.05); border: 1px solid rgba(163,230,53,0.2); }
-    .box.good strong { color: var(--lime); }
-    .case-title { font-size: 20px; font-weight: 800; margin: 4px 0 14px; }
+    .steps{display:grid;gap:18px}
+    @media(min-width:768px){.steps{grid-template-columns:repeat(3,1fr)}}
+    .step-n{font-size:40px;font-weight:800;color:transparent;-webkit-text-stroke:1.5px var(--lime);line-height:1;margin-bottom:12px}
+    .step h3{font-size:17px;font-weight:800;margin-bottom:6px}
+    .step p{font-size:13.5px;color:var(--muted)}
 
-    /* ---------- Website projects ---------- */
-    .projects { display: grid; grid-template-columns: 1fr; gap: 20px; }
-    @media (min-width: 760px) { .projects { grid-template-columns: repeat(2, 1fr); } }
-    @media (min-width: 1000px) { .projects { grid-template-columns: repeat(3, 1fr); } }
-    .proj { padding: 12px; display: flex; flex-direction: column; }
-    .proj-img { position: relative; aspect-ratio: 16/9; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 14px; background: #000; }
-    .proj-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
-    .proj:hover .proj-img img { transform: scale(1.04); }
-    .proj-badge { position: absolute; left: 10px; top: 10px; background: rgba(7,7,9,0.8); border: 1px solid var(--border); border-radius: 8px; padding: 4px 9px; font-size: 11px; font-weight: 700; color: var(--lime); }
-    .proj-meta { padding: 0 6px 6px; flex: 1; display: flex; flex-direction: column; }
-    .proj-meta .kind { font-size: 12px; color: var(--muted); font-weight: 600; }
-    .proj-meta h3 { font-size: 18px; font-weight: 800; margin: 2px 0 8px; }
-    .proj-meta p { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; flex: 1; }
-    .proj .btn { padding: 12px 18px; font-size: 13px; }
+    .prices{display:grid;gap:20px}
+    @media(min-width:900px){.prices{grid-template-columns:repeat(3,1fr)}}
+    .price{display:flex;flex-direction:column;position:relative}
+    .price.pop{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime),0 20px 60px rgba(163,230,53,.12);background:linear-gradient(180deg,#101408,var(--card))}
+    .pop-tag{position:absolute;top:-12px;right:20px;background:var(--lime);color:#050506;font-size:10px;font-weight:800;padding:4px 10px;border-radius:20px;text-transform:uppercase}
+    .price h3{font-size:18px;font-weight:800}
+    .price .for{font-size:13px;color:var(--muted)}
+    .amt{font-size:36px;font-weight:800;margin:12px 0 2px}
+    .amt span{font-size:13px;color:var(--muted);font-weight:500}
+    .feats{list-style:none;margin:14px 0 22px;border-top:1px solid var(--border);padding-top:16px;flex:1}
+    .feats li{font-size:13.5px;color:#d4d4d8;margin-bottom:10px;display:flex;gap:8px}
+    .feats li b{color:var(--lime)}
+    .addon{margin-top:20px;display:flex;flex-direction:column;gap:14px}
+    @media(min-width:768px){.addon{flex-direction:row;align-items:center;justify-content:space-between}}
+    .addon h3{font-size:17px;font-weight:800}
+    .addon p{font-size:13.5px;color:var(--muted)}
 
-    /* ---------- Services ---------- */
-    .services { display: grid; grid-template-columns: 1fr; gap: 18px; }
-    @media (min-width: 640px) { .services { grid-template-columns: repeat(2, 1fr); } }
-    @media (min-width: 1000px) { .services { grid-template-columns: repeat(4, 1fr); } }
-    .svc-icon { width: 46px; height: 46px; border-radius: 12px; background: var(--lime-glow); border: 1px solid rgba(163,230,53,0.25); display: flex; align-items: center; justify-content: center; color: var(--lime); margin-bottom: 16px; }
-    .svc-icon svg { width: 22px; height: 22px; }
-    .svc h3 { font-size: 17px; font-weight: 800; margin-bottom: 8px; }
-    .svc p { font-size: 13.5px; color: var(--muted); margin-bottom: 14px; }
-    .svc ul { list-style: none; font-size: 13px; color: #d4d4d8; }
-    .svc li { padding: 5px 0; display: flex; gap: 8px; }
-    .svc li::before { content: "✓"; color: var(--lime); font-weight: 800; }
-    .svc.new { border-color: rgba(163,230,53,0.35); background: linear-gradient(180deg, #121510 0%, var(--card) 100%); position: relative; }
-    .new-tag { position: absolute; top: 18px; right: 18px; font-size: 10px; font-weight: 800; background: var(--lime); color: #070709; padding: 3px 9px; border-radius: 99px; text-transform: uppercase; }
+    .faq{display:grid;gap:12px;max-width:760px;margin:0 auto}
+    details{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 18px}
+    summary{cursor:pointer;font-weight:700;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+    summary::-webkit-details-marker{display:none}
+    summary::after{content:"+";color:var(--lime);font-weight:800;font-size:18px;line-height:1}
+    details[open] summary::after{content:"–"}
+    details p{color:var(--muted);font-size:14px;margin-top:10px}
 
-    /* ---------- Process ---------- */
-    .steps { display: grid; gap: 18px; grid-template-columns: 1fr; counter-reset: s; }
-    @media (min-width: 768px) { .steps { grid-template-columns: repeat(3, 1fr); } }
-    .step-n { font-size: 40px; font-weight: 800; color: transparent; -webkit-text-stroke: 1.5px var(--lime); line-height: 1; margin-bottom: 12px; }
-    .step h3 { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
-    .step p { font-size: 13.5px; color: var(--muted); }
-
-    /* ---------- Pricing ---------- */
-    .prices { display: grid; grid-template-columns: 1fr; gap: 20px; }
-    @media (min-width: 900px) { .prices { grid-template-columns: repeat(3, 1fr); } }
-    .price { display: flex; flex-direction: column; position: relative; }
-    .price.pop { border-color: var(--lime); background: linear-gradient(180deg, #111115 0%, #18181f 100%); box-shadow: 0 0 0 1px var(--lime), 0 20px 50px rgba(163,230,53,0.08); }
-    .pop-tag { position: absolute; top: -12px; right: 20px; background: var(--lime); color: #070709; font-size: 10px; font-weight: 800; padding: 4px 10px; border-radius: 20px; text-transform: uppercase; }
-    .price h3 { font-size: 18px; font-weight: 800; }
-    .amt { font-size: 34px; font-weight: 800; margin: 12px 0 4px; }
-    .amt span { font-size: 13px; color: var(--muted); font-weight: 500; }
-    .feats { list-style: none; margin: 16px 0 22px; border-top: 1px solid var(--border); padding-top: 16px; flex: 1; }
-    .feats li { font-size: 13.5px; color: #d4d4d8; margin-bottom: 10px; display: flex; gap: 8px; }
-    .feats li b { color: var(--lime); }
-    .web-quote { margin-top: 20px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
-    @media (min-width: 768px) { .web-quote { flex-direction: row; align-items: center; justify-content: space-between; } }
-    .web-quote h3 { font-size: 17px; font-weight: 800; }
-    .web-quote p { font-size: 13.5px; color: var(--muted); }
-
-    /* ---------- FAQ ---------- */
-    .faq { display: grid; gap: 12px; max-width: 820px; }
-    details { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
-    summary { cursor: pointer; font-weight: 700; font-size: 15px; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
-    summary::-webkit-details-marker { display: none; }
-    summary::after { content: "+"; color: var(--lime); font-weight: 800; font-size: 18px; line-height: 1; }
-    details[open] summary::after { content: "–"; }
-    details p { color: var(--muted); font-size: 14px; margin-top: 10px; }
-
-    /* ---------- CTA / Footer ---------- */
-    .cta { text-align: center; padding: 48px 22px; margin: 80px 0 0; background: linear-gradient(180deg, rgba(163,230,53,0.08) 0%, rgba(17,17,21,0.95) 100%); border: 1px solid rgba(163,230,53,0.25); border-radius: 24px; }
-    .cta p { color: var(--muted); font-size: 14.5px; max-width: 520px; margin: 12px auto 26px; }
-    .cta .btns { justify-content: center; }
-    footer { padding: 34px 0; margin-top: 56px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
-    .foot { display: flex; flex-direction: column; gap: 14px; align-items: center; text-align: center; }
-    .foot-links { display: flex; gap: 20px; font-weight: 600; }
-    .foot-links a:hover { color: var(--lime); }
-    @media (min-width: 768px) { .foot { flex-direction: row; justify-content: space-between; text-align: left; } }
-
-    .wa-float { position: fixed; right: 18px; bottom: 18px; z-index: 90; width: 54px; height: 54px; border-radius: 50%; background: var(--lime); color: #070709; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(163,230,53,0.35); }
-    .wa-float svg { width: 26px; height: 26px; }
-
-    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
-    .reveal.in { opacity: 1; transform: none; }
-    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+    .cta{text-align:center;padding:52px 22px;margin:84px 0 0;background:radial-gradient(circle at 50% 0,rgba(163,230,53,.18),transparent 70%),var(--card);border:1px solid rgba(163,230,53,.3);border-radius:24px}
+    .cta p{color:var(--muted);font-size:14.5px;max-width:480px;margin:12px auto 26px}
+    footer{padding:28px 0;margin-top:56px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+    .foot{display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
+    .foot-links{display:flex;gap:20px;font-weight:600}
+    .foot-links a:hover{color:var(--lime)}
+    @media(min-width:768px){.foot{flex-direction:row;justify-content:space-between}}
+    .wa-float{position:fixed;right:18px;bottom:18px;z-index:90;width:56px;height:56px;border-radius:50%;background:var(--lime);color:#050506;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(163,230,53,.4)}
+    .wa-float svg{width:26px;height:26px}
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+    .reveal.in{opacity:1;transform:none}
+    @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.ring{animation:none}html{scroll-behavior:auto}}
   </style>
 </head>
 <body>
 
   <header>
     <div class="container nav">
-      <a href="#" class="logo"><img src="logo.png" alt="ZyroNett Studio logo"><span>ZyroNett<b>.</b></span></a>
-      <nav class="nav-links">
-        <a href="#websites">Websites</a>
-        <a href="#reels">Reels</a>
-        <a href="#services">Services</a>
-        <a href="#process">Process</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#faq">FAQ</a>
-      </nav>
+      <a href="#" class="logo"><img src="logo.png" alt="ZyroNett Studio"><span>ZyroNett<b>.</b></span></a>
+      <nav class="nav-links"><a href="#work">Work</a><a href="#reels">Reels</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
       <div class="nav-right">
-        <a class="pill" target="_blank" rel="noopener" href="https://wa.me/916391434871?text=Hi%20ZyroNett%20Studio%2C%20I%20want%20to%20discuss%20a%20real%20estate%20project.">WhatsApp us</a>
+        <a class="pill" target="_blank" rel="noopener" href="https://wa.me/916391434871?text=Hi%20ZyroNett%20Studio%2C%20I%20want%20a%20website%20for%20my%20business.">WhatsApp us</a>
         <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
       </div>
     </div>
-    <nav class="mobile-nav" id="mobileNav">
-      <a href="#websites">Websites</a>
-      <a href="#reels">Reels</a>
-      <a href="#services">Services</a>
-      <a href="#process">Process</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#faq">FAQ</a>
-    </nav>
+    <nav class="mobile-nav" id="mobileNav"><a href="#work">Work</a><a href="#reels">Reels</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
   </header>
 
   <main>
-    <!-- HERO -->
-    <div class="container hero">
-      <div class="hero-grid">
-        <div>
-          <div class="badge"><span class="dot"></span> Websites for Realtors, Builders &amp; Local Businesses</div>
-          <h1>Fast websites that turn visitors into <span>WhatsApp leads.</span></h1>
-          <p class="lead">Mobile-first websites with a one-tap WhatsApp enquiry button, photo gallery and map. Starting at ₹3,999 one-time. Need reels too? Add clean property reel edits anytime.</p>
-          <div class="btns">
-            <a class="btn btn-lime" target="_blank" rel="noopener" href="https://wa.me/916391434871?text=Hi%20ZyroNett%20Studio%2C%20I%20want%20a%20website%20for%20my%20business.">Get a website for ₹3,999</a>
-            <a class="btn btn-ghost" href="#websites">See live demos</a>
-          </div>
-          <p class="note">Just send your Instagram or Google Maps link on WhatsApp. We make a free sample from your photos before you pay.</p>
+    <div class="hero">
+      <span class="ring r1"></span><span class="ring r2"></span>
+      <div class="container">
+        <div class="k">We Build <i>✦</i></div>
+        <h1 class="g">Websites</h1>
+        <div class="k2">That Build Your <b>BUSINESS</b></div>
+        <div class="chips">
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg> Mobile First</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Fast Loading</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.4L3 21l2.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg> WhatsApp Leads</span>
         </div>
+        <div class="btns">
+          <a class="btn btn-lime" target="_blank" rel="noopener" href="https://wa.me/916391434871?text=Hi%20ZyroNett%20Studio%2C%20I%20want%20a%20free%20website%20sample%20for%20my%20business.">Get a free sample</a>
+          <a class="btn btn-ghost" href="#work">See live websites</a>
+        </div>
+        <p class="note">Send your Instagram or Google Maps link. Free sample before you pay.</p>
+        <div class="laptop reveal"><div class="screen"><img src="project-royal-properties.jpg?v=2" alt="Royal Properties website by ZyroNett"></div><div class="base"></div></div>
       </div>
     </div>
 
-    <!-- WEBSITE PROJECTS -->
-    <section id="websites" class="container" style="padding-top:40px">
-      <div class="reveal">
-        <span class="tag">01 / Websites — Our #1 Service</span>
-        <h2>Websites built to <span>convert traffic.</span></h2>
-        <p class="sub">Fast, mobile-first websites with WhatsApp lead capture, galleries, reviews and maps. Tap to explore live builds.</p>
-      </div>
+    <section id="work" class="container">
+      <div class="reveal"><h2>Our <span class="g">work</span></h2><p class="sub">Live websites. Tap to open.</p></div>
       <div class="projects">
         <a class="card proj reveal" href="https://royal-properties-kanpur.pages.dev" target="_blank" rel="noopener">
-          <div class="proj-img"><img src="project-royal-properties.jpg?v=2" alt="Royal Properties website" loading="lazy"><span class="proj-badge">Live demo</span></div>
-          <div class="proj-meta">
-            <span class="kind">Real Estate Consultant</span>
-            <h3>Royal Properties</h3>
-            <p>Luxury property site with listings, services, Google reviews, one-tap call and WhatsApp site-visit booking.</p>
-            <span class="btn btn-ghost">View live site ↗</span>
-          </div>
+          <div class="proj-img"><img src="project-royal-properties.jpg?v=2" alt="Royal Properties website" loading="lazy"></div>
+          <div class="proj-meta"><span class="kind">Real Estate</span><h3>Royal Properties</h3><p>Listings, Google reviews, one-tap call and WhatsApp site-visit booking.</p><span class="btn btn-ghost">View live site ↗</span></div>
         </a>
         <a class="card proj reveal" href="https://dimension-gym.pages.dev" target="_blank" rel="noopener">
-          <div class="proj-img"><img src="project-dimension-gym.jpg" alt="Dimension Gym website" loading="lazy"><span class="proj-badge">Live demo</span></div>
-          <div class="proj-meta">
-            <span class="kind">Commercial Fitness Space</span>
-            <h3>Dimension Gym</h3>
-            <p>Facility showcase, membership programs, schedules, reviews, and a direct WhatsApp lead-capture flow.</p>
-            <span class="btn btn-ghost">View live site ↗</span>
-          </div>
+          <div class="proj-img"><img src="project-dimension-gym.jpg" alt="Dimension Gym website" loading="lazy"></div>
+          <div class="proj-meta"><span class="kind">Gym</span><h3>Dimension Gym</h3><p>Facility showcase, memberships, reviews and WhatsApp enquiries.</p><span class="btn btn-ghost">View live site ↗</span></div>
         </a>
         <a class="card proj reveal" href="https://saifsheikh098.github.io/beads-and-blooms/" target="_blank" rel="noopener">
-          <div class="proj-img"><img src="project-beads-blooms.jpg" alt="Beads &amp; Blooms website" loading="lazy"><span class="proj-badge">Live demo</span></div>
-          <div class="proj-meta">
-            <span class="kind">Handmade Accessories Brand</span>
-            <h3>Beads &amp; Blooms</h3>
-            <p>Product showcase for handcrafted beaded bags, clutches and bracelets with a shopping cart and WhatsApp ordering.</p>
-            <span class="btn btn-ghost">View live site ↗</span>
-          </div>
+          <div class="proj-img"><img src="project-beads-blooms.jpg" alt="Beads &amp; Blooms website" loading="lazy"></div>
+          <div class="proj-meta"><span class="kind">Handmade Brand</span><h3>Beads &amp; Blooms</h3><p>Product showcase with cart and WhatsApp ordering.</p><span class="btn btn-ghost">View live site ↗</span></div>
         </a>
       </div>
     </section>
 
-    <!-- REELS -->
     <section id="reels" class="container">
-      <div class="reveal">
-        <span class="tag">02 / Reel Edits (Add-on)</span>
-        <h2>Property reels. <span>Press play.</span></h2>
-        <p class="sub">Clean vertical walkthrough cuts with a hook in the first 3 seconds. Available as an add-on to your website.</p>
-      </div>
+      <div class="reveal"><h2>Reels <span class="g">add-on</span></h2><p class="sub">Clean property reels for your website and Instagram.</p></div>
       <div class="reels" id="reelsGrid"></div>
-    </section>
-
-    <div style="height:56px"></div>
-    <div class="strip">
-      <div class="container strip-row">
-        <div class="strip-item"><b>24–48h</b><span>Fast Delivery</span></div>
-        <div class="strip-item"><b>₹3,999</b><span>Website, One-time</span></div>
-        <div class="strip-item"><b>Free</b><span>Sample Before You Pay</span></div>
-        <div class="strip-item"><b>WhatsApp</b><span>Lead-Capture Built In</span></div>
-      </div>
-    </div>
-
-    <!-- BEFORE / AFTER -->
-    <section id="work" class="container">
-      <div class="reveal">
-        <span class="tag">03 / The Visual Difference</span>
-        <h2>Raw footage in. <span>Cinematic reel out.</span></h2>
-        <p class="sub">Drag the slider to compare raw property footage against our final edit.</p>
-      </div>
-      <div class="card reveal">
-        <div class="ba">
-          <div class="ba-wrap" id="ba">
-            <img src="After-1.jpg" alt="After: graded property shot">
-            <img src="before-1.jpg" alt="Before: raw property shot" class="ba-before" id="baBefore">
-            <span class="ba-label l">RAW BEFORE</span>
-            <span class="ba-label r">CINEMATIC AFTER</span>
-            <div class="ba-line" id="baLine"></div>
-            <div class="ba-knob" id="baKnob">⇆</div>
-            <input type="range" min="0" max="100" value="50" class="ba-range" id="baRange" aria-label="Compare before and after">
-          </div>
-          <div>
-            <span class="tag">Architectural walkthrough</span>
-            <div class="case-title">600 Sq. Ft. Luxury House Design</div>
-            <div class="box bad"><strong>❌ The raw footage</strong>Shaky opening, flat lighting and no hook, so buyers swipe away in the first two seconds.</div>
-            <div class="box good"><strong>✅ The ZyroNett edit</strong>Clean walkthrough cuts, colour correction and bold location &amp; price callouts that hold attention.</div>
-          </div>
+      <div class="card ba-card reveal">
+        <div class="ba-wrap" id="ba">
+          <img src="After-1.jpg" alt="After edit">
+          <img src="before-1.jpg" alt="Before edit" class="ba-before" id="baBefore">
+          <span class="ba-label l">BEFORE</span><span class="ba-label r">AFTER</span>
+          <div class="ba-line" id="baLine"></div><div class="ba-knob" id="baKnob">⇆</div>
+          <input type="range" min="0" max="100" value="50" class="ba-range" id="baRange" aria-label="Compare before and after">
         </div>
       </div>
     </section>
 
-    <!-- SERVICES -->
-    <section id="services" class="container">
-      <div class="reveal">
-        <span class="tag">04 / Services</span>
-        <h2>Website first. <span>Reels when you need them.</span></h2>
-        <p class="sub">Start with a lead-capture website. Add reels, covers or ad edits anytime.</p>
-      </div>
-      <div class="services">
-        <div class="card svc new reveal">
-          <span class="new-tag">#1 Offer</span>
-          <div class="svc-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
-          </div>
-          <h3>Real Estate Websites</h3>
-          <p>Fast, mobile-first project and listing sites that turn views into site visits.</p>
-          <ul><li>Custom domain &amp; fast load</li><li>WhatsApp enquiry button</li><li>Photo gallery, reviews &amp; map</li></ul>
-        </div>
-        <div class="card svc reveal">
-          <div class="svc-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/></svg>
-          </div>
-          <h3>Property Reels Editing</h3>
-          <p>Clean, fast-paced walkthrough edits that hold attention.</p>
-          <ul><li>Clean walkthrough cuts</li><li>Bold location &amp; price callouts</li><li>WhatsApp lead-capture CTA</li></ul>
-        </div>
-        <div class="card svc reveal">
-          <div class="svc-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-          </div>
-          <h3>Thumbnails &amp; Reel Covers</h3>
-          <p>High-CTR YouTube thumbnails and covers engineered to win the click.</p>
-          <ul><li>Property tour YouTube thumbnails</li><li>High-contrast Reel covers</li><li>Title &amp; visual hook pairing</li></ul>
-        </div>
-        <div class="card svc reveal">
-          <div class="svc-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-          </div>
-          <h3>Meta Ad Video Hooks</h3>
-          <p>Scroll-stopping ad edits built to lower your cost per buyer enquiry.</p>
-          <ul><li>3-second pattern-interrupt hooks</li><li>Multiple hook variations</li><li>Lead-form &amp; WhatsApp CTAs</li></ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROCESS -->
     <section id="process" class="container">
-      <div class="reveal">
-        <span class="tag">05 / How it works</span>
-        <h2>Three steps. <span>Zero hassle.</span></h2>
-        <p class="sub">No long onboarding calls or lock-in contracts to get started.</p>
-      </div>
+      <div class="reveal"><h2>How it <span class="g">works</span></h2><p class="sub">No long calls. No lock-in.</p></div>
       <div class="steps">
-        <div class="card step reveal"><div class="step-n">01</div><h3>Send your link</h3><p>Share your Instagram, Google Maps or business details on WhatsApp. No raw clips needed.</p></div>
-        <div class="card step reveal"><div class="step-n">02</div><h3>Review your free sample</h3><p>We make a free homepage demo or sample reel from your photos before you pay.</p></div>
-        <div class="card step reveal"><div class="step-n">03</div><h3>Launch &amp; scale fast</h3><p>Approve it. Reels in 24–48 hours, websites live in 3–5 days.</p></div>
+        <div class="card step reveal"><div class="step-n">01</div><h3>Send your link</h3><p>Instagram, Google Maps or business details on WhatsApp.</p></div>
+        <div class="card step reveal"><div class="step-n">02</div><h3>Get a free sample</h3><p>We make a homepage demo from your photos before you pay.</p></div>
+        <div class="card step reveal"><div class="step-n">03</div><h3>Go live</h3><p>Approve it and your website goes live.</p></div>
       </div>
     </section>
 
-    <!-- PRICING -->
     <section id="pricing" class="container">
-      <div class="reveal">
-        <span class="tag">06 / Pricing</span>
-        <h2>Simple, <span>transparent pricing.</span></h2>
-        <p class="sub">Same prices on the website and on WhatsApp. Start small, no lock-in.</p>
-      </div>
+      <div class="reveal"><h2>Website <span class="g">pricing</span></h2><p class="sub">One-time payment. Free sample first.</p></div>
       <div class="prices">
+        <div class="card price reveal">
+          
+          <h3>Starter</h3><span class="for">For a simple business page</span>
+          <div class="amt">₹7,996 <span>/ one-time</span></div>
+          <ul class="feats"><li><b>✓</b> Mobile-first single-page website</li><li><b>✓</b> One-tap WhatsApp &amp; call buttons</li><li><b>✓</b> Photo gallery &amp; Google Map</li><li><b>✓</b> Fast loading</li></ul>
+          <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://wa.me/916391434871?text=Hi%20ZyroNett%20Studio%2C%20I%20want%20the%20Starter%20website%20%28Rs%207%2C996%29.">Choose Starter ↗</a>
+        </div>
         <div class="card price pop reveal">
-          <div class="pop-tag">#1 Offer</div>
-          <span class="tag">One-time</span>
-          <h3>Lead-Capture Website</h3>
-          <div class="amt">₹3,999 <span>/ one-time</span></div>
-          <ul class="feats">
-            <li><b>✓</b> Mobile-first single-page website</li>
-            <li><b>✓</b> One-tap WhatsApp enquiry button</li>
-            <li><b>✓</b> Photo gallery, reviews &amp; Google Map</li>
-            <li><b>✓</b> Live in 3–5 days</li>
-          </ul>
-          <a class="btn btn-lime" target="_blank" rel="noopener" href="https://wa.me/916391434871?text=Hi%20ZyroNett%20Studio%2C%20I%20want%20the%20Lead-Capture%20Website%20(Rs%203999).">Get my website ↗</a>
+          <div class="pop-tag">Most popular</div>
+          <h3>Business</h3><span class="for">For growing businesses</span>
+          <div class="amt">₹14,999 <span>/ one-time</span></div>
+          <ul class="feats"><li><b>✓</b> Everything in Starter</li><li><b>✓</b> Multiple pages</li><li><b>✓</b> Google reviews section</li><li><b>✓</b> Basic SEO setup</li></ul>
+          <a class="btn btn-lime" target="_blank" rel="noopener" href="https://wa.me/916391434871?text=Hi%20ZyroNett%20Studio%2C%20I%20want%20the%20Business%20website%20%28Rs%2014%2C999%29.">Choose Business ↗</a>
         </div>
         <div class="card price reveal">
-          <span class="tag">Try us first</span>
-          <h3>3 Reels Trial Pack</h3>
-          <div class="amt">₹1,499 <span>/ 3 reels</span></div>
-          <ul class="feats">
-            <li><b>✓</b> 3 clean walkthrough edits</li>
-            <li><b>✓</b> Bold location &amp; price callouts</li>
-            <li><b>✓</b> WhatsApp lead-capture CTA</li>
-            <li><b>✓</b> Fast 24–48h delivery</li>
-          </ul>
-          <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://wa.me/916391434871?text=Hi%20ZyroNett%20Studio%2C%20I%20want%20the%203%20Reels%20Trial%20Pack%20(Rs%201499).">Start trial ↗</a>
+          
+          <h3>Pro (Custom Dynamic)</h3><span class="for">For custom needs</span>
+          <div class="amt">₹18,999 <span>/ one-time</span></div>
+          <ul class="feats"><li><b>✓</b> Everything in Business</li><li><b>✓</b> Custom dynamic website</li><li><b>✓</b> Custom features as per your need</li><li><b>✓</b> Priority support</li></ul>
+          <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://wa.me/916391434871?text=Hi%20ZyroNett%20Studio%2C%20I%20want%20the%20Pro%20custom%20dynamic%20website%20%28Rs%2018%2C999%29.">Choose Pro ↗</a>
         </div>
-        <div class="card price reveal">
-          <span class="tag">Monthly add-on</span>
-          <h3>Monthly Reels</h3>
-          <div class="amt">₹5,999 <span>/ month</span></div>
-          <ul class="feats">
-            <li><b>✓</b> 8 reels every month</li>
-            <li><b>✓</b> 12 reels for ₹7,499 / month</li>
-            <li><b>✓</b> Clean cuts &amp; bold callouts</li>
-            <li><b>✓</b> Fast 24–48h delivery, no lock-in</li>
-          </ul>
-          <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://wa.me/916391434871?text=Hi%20ZyroNett%20Studio%2C%20I%20want%20the%20Monthly%20Reels%20plan.">Choose monthly ↗</a>
-        </div>
+      </div>
+      <div class="card addon reveal">
+        <div><h3>Reels add-on</h3><p>3 reels trial ₹1,499 · 8 reels ₹5,999/month · 12 reels ₹7,499/month</p></div>
+        <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://wa.me/916391434871?text=Hi%20ZyroNett%20Studio%2C%20I%20want%20to%20know%20about%20reels.">Ask about reels ↗</a>
       </div>
     </section>
 
-    <!-- FAQ -->
     <section id="faq" class="container">
-      <div class="reveal">
-        <span class="tag">07 / FAQ</span>
-        <h2>Questions, <span>answered.</span></h2>
-        <p class="sub">Anything else? Message us directly on WhatsApp.</p>
-      </div>
+      <div class="reveal"><h2>FAQ</h2><p class="sub">Anything else? Message us on WhatsApp.</p></div>
       <div class="faq">
-        <details class="reveal"><summary>How does the free sample work?</summary><p>Send your Instagram or Google Maps link on WhatsApp. We use your existing photos to make a free homepage demo or short sample reel, so you can judge our work before paying.</p></details>
-        <details class="reveal"><summary>Do you design thumbnails for real estate YouTube channels?</summary><p>Yes. Alongside vertical Reels, we design high-CTR YouTube thumbnails for property walkthroughs, builder project launches, and real estate market breakdown videos.</p></details>
-        <details class="reveal"><summary>What do I need to send to start?</summary><p>Just your Instagram, Google Maps or business details. For reels, send the property price, size (BHK/Sq. Ft.) and location. We handle the rest.</p></details>
-        <details class="reveal"><summary>How fast is turnaround time?</summary><p>Most reels and thumbnails are delivered within 24 to 48 hours. Custom real estate websites typically go live within 3 to 5 days.</p></details>
+        <details class="reveal"><summary>How does the free sample work?</summary><p>Send your Instagram or Google Maps link on WhatsApp. We use your existing photos to make a free homepage demo, so you can see it before paying.</p></details>
+        <details class="reveal"><summary>What do I need to send?</summary><p>Just your Instagram, Google Maps link or business details. We handle the rest.</p></details>
+        <details class="reveal"><summary>Which plan should I pick?</summary><p>Starter for a simple one-page site, Business for multiple pages, Pro for a custom dynamic website. Not sure? Ask us on WhatsApp.</p></details>
       </div>
     </section>
 
     <div class="container">
       <div class="cta reveal">
-        <h2>Ready to turn views into <span>site visits?</span></h2>
-        <p>Send your Instagram or Google Maps link on WhatsApp. We'll send back a free website demo.</p>
+        <h2>Ready to <span class="g">grow online?</span></h2>
+        <p>Send your Instagram or Google Maps link. Get a free website sample.</p>
         <div class="btns">
-          <a class="btn btn-lime" target="_blank" rel="noopener" href="https://wa.me/916391434871?text=Hi%20ZyroNett%20Studio%2C%20let's%20talk%20about%20my%20real%20estate%20project.">Chat on WhatsApp ↗</a>
-          <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://www.instagram.com/zyronett.studio/">Follow on Instagram</a>
+          <a class="btn btn-lime" target="_blank" rel="noopener" href="https://wa.me/916391434871?text=Hi%20ZyroNett%20Studio%2C%20let%27s%20talk%20about%20my%20website.">Chat on WhatsApp ↗</a>
+          <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://www.instagram.com/zyronett.studio/">Instagram</a>
         </div>
       </div>
     </div>
@@ -464,13 +279,8 @@
 
   <footer>
     <div class="container foot">
-      <a href="#" class="logo"><img src="logo.png" alt="ZyroNett Studio logo"><span>ZyroNett<b>.</b></span></a>
-      <div class="foot-links">
-        <a href="https://www.instagram.com/zyronett.studio/" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://wa.me/916391434871" target="_blank" rel="noopener">WhatsApp</a>
-        <a href="#pricing">Pricing</a>
-      </div>
-      <p>© <span id="year">2026</span> ZyroNett Studio. All rights reserved.</p>
+      <span>© <span id="year">2026</span> ZyroNett Studio</span>
+      <div class="foot-links"><a href="https://www.instagram.com/zyronett.studio/" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/916391434871" target="_blank" rel="noopener">WhatsApp</a></div>
     </div>
   </footer>
 
