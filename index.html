@@ -183,6 +183,11 @@
     .ln b{color:var(--lime);-webkit-text-fill-color:var(--lime)}
     .lt small{font-size:9.5px;letter-spacing:3.5px;text-transform:uppercase;color:var(--lime);font-weight:700;margin-top:4px}
     @keyframes shine{from{background-position:100% 0}to{background-position:-150% 0}}
+    .ba-top{display:flex;justify-content:space-between;align-items:center;padding:4px 4px 12px}
+    .bt{font-size:12px;font-weight:800;letter-spacing:1px;padding:6px 12px;border-radius:8px}
+    .bt.b{background:rgba(255,255,255,.07);color:#e4e4e7}
+    .bt.a{background:var(--lime);color:#050506}
+    .bt-hint{font-size:11px;color:var(--muted)}
   </style>
 </head>
 <body>
@@ -251,11 +256,11 @@
       <div class="reveal"><h2>Reels <span class="g">add-on</span></h2><p class="sub">Clean property reels for your website and Instagram.</p></div>
       <div class="reels" id="reelsGrid"></div>
       <div class="card ba-card reveal">
+        <div class="ba-top"><span class="bt b">◀ BEFORE</span><span class="bt-hint">Drag to compare</span><span class="bt a">AFTER ▶</span></div>
         <div class="ba-wrap" id="ba">
           <img src="After-1.jpg" alt="After edit">
           <img src="before-1.jpg" alt="Before edit" class="ba-before" id="baBefore">
-          <span class="ba-label l">BEFORE</span><span class="ba-label r">AFTER</span>
-          <div class="ba-line" id="baLine"></div><div class="ba-knob" id="baKnob">⇆</div>
+                    <div class="ba-line" id="baLine"></div><div class="ba-knob" id="baKnob">⇆</div>
           <input type="range" min="0" max="100" value="50" class="ba-range" id="baRange" aria-label="Compare before and after">
         </div>
       </div>
