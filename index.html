@@ -72,7 +72,7 @@
 
     .projects{display:grid;gap:20px}
     @media(min-width:760px){.projects{grid-template-columns:repeat(2,1fr)}}
-    @media(min-width:1000px){.projects{grid-template-columns:repeat(3,1fr)}}
+    @media(min-width:1000px){.projects{grid-template-columns:repeat(2,1fr);max-width:980px;margin:0 auto}}
     .proj{padding:12px;display:flex;flex-direction:column}
     .proj:hover{transform:translateY(-4px)}
     .proj-img{aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--border);margin-bottom:14px;background:#000}
