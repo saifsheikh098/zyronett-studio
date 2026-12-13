@@ -240,6 +240,35 @@
     .contact3d b{display:block}.contact3d small{color:var(--lime);font-size:12px}
     @media(max-width:620px){.contact3d{grid-template-columns:1fr}.contact3d a{border-right:0;border-bottom:1px solid var(--border)}}
     @media(prefers-reduced-motion:reduce){.cube,.phone,.tag{animation:none}}
+
+    /* ===== Clean pass (2026-12-13) ===== */
+    .lg,.lg img,.ln{animation:none!important}.lg{background:none;padding:0}.lg::after{display:none}
+    .ln{background:none;color:#fff;-webkit-text-fill-color:#fff}
+    .hw{text-shadow:0 10px 30px rgba(0,0,0,.5);letter-spacing:-3px}
+    .h3d::before{opacity:.55}
+    .qmark{opacity:.45;filter:none;right:-6vw}
+    .h3d .note{margin-bottom:0}
+    .stage{margin-top:44px;overflow:visible;padding:0 4%}
+    .scene{padding:0 0 10% 14%}
+    .browser{border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 80px rgba(0,0,0,.7),0 0 0 6px rgba(163,230,53,.08)}
+    .phone{left:0;bottom:0;width:30%;transform:translateZ(80px) rotateZ(-6deg);box-shadow:0 30px 60px rgba(0,0,0,.75)}
+    .pbadge{right:-20%;bottom:10%;font-size:15px;padding:8px 11px;transform:translateZ(40px) rotateZ(4deg)}
+    .tag{animation:none}
+    .tg1{right:-2%;top:-6%}
+    .fc{filter:none!important;opacity:.95}
+    .fc.c1{left:auto;right:7%;top:96px;transform:scale(.7)}.fc.c2{right:auto;left:5%;top:58%;transform:scale(.6)}.fc.c3{display:none}
+    .card:hover{box-shadow:0 24px 50px rgba(0,0,0,.55)}
+    section h2{text-shadow:none}
+    @media(max-width:620px){
+      .h3d{padding-top:40px}.qmark{display:none}
+      .fc.c1{right:4px;top:18px;transform:scale(.42)}.fc.c2{display:none}
+      .stage{margin-top:34px;padding:0}
+      .scene{transform:none!important;padding:0 0 18% 18%}
+      .phone{width:38%;border-radius:22px;padding:5px;transform:rotateZ(-5deg);animation:none}.phone img{border-radius:17px}.notch{top:8px;height:8px}
+      .pbadge{right:-30%;bottom:8%;font-size:11px;padding:6px 8px}.pbadge small{font-size:8px}
+      .tg1,.tg2{display:none}
+      .bbar span{font-size:9.5px}
+    }
   </style>
 </head>
 <body>
