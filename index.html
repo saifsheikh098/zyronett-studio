@@ -384,6 +384,24 @@
       background:linear-gradient(180deg,#f4f4f5 0%,#d4d4d8 40%,#8f8f97 100%)!important;box-shadow:0 18px 30px rgba(0,0,0,.55)!important}
     .lbase::before,.lbase::after{display:none!important}
     .lbase span{display:block!important;position:absolute;top:0;left:50%;width:15%;height:45%;transform:translateX(-50%);background:linear-gradient(180deg,#a1a1aa,#d4d4d8);border-radius:0 0 7px 7px}
+
+    /* v7: spacing, alignment, clean hero edge */
+    .hero.h3d{padding-bottom:72px}
+    .hero.h3d::before{-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
+    section{padding-top:120px;scroll-margin-top:70px}
+    section h2{margin:0 auto}
+    .sub{margin:14px auto 44px;line-height:1.6}
+    section>.reveal:first-child{position:relative;padding-top:26px}
+    section>.reveal:first-child::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:44px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--lime),var(--lime2))}
+    .mkp .mkscreen{overflow:hidden}
+    @media(max-width:620px){
+      section{padding-top:96px}
+      .sub{margin:12px auto 32px;font-size:14.5px;padding:0 8px}
+      .hero.h3d{padding-bottom:56px}
+      .mkscreen b{font-size:10px}
+      .phone.mkp{width:27%;right:1%;bottom:-2%}
+      .container{padding-left:20px;padding-right:20px}
+    }
   </style>
 </head>
 <body>
