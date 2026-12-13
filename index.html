@@ -391,8 +391,6 @@
     section{padding-top:120px;scroll-margin-top:70px}
     section h2{margin:0 auto}
     .sub{margin:14px auto 44px;line-height:1.6}
-    section>.reveal:first-child{position:relative;padding-top:26px}
-    section>.reveal:first-child::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:44px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--lime),var(--lime2))}
     .mkp .mkscreen{overflow:hidden}
     @media(max-width:620px){
       section{padding-top:96px}
@@ -402,6 +400,10 @@
       .phone.mkp{width:27%;right:1%;bottom:-2%}
       .container{padding-left:20px;padding-right:20px}
     }
+
+    /* v8: real section spacing (container padding was overriding) */
+    main section.container{padding-top:110px}
+    @media(max-width:620px){main section.container{padding-top:84px}}
   </style>
 </head>
 <body>
