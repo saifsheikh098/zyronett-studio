@@ -331,6 +331,14 @@
     .lbase span{display:none}
     .laptop3d::after{content:"";position:absolute;left:-4%;right:-4%;top:118%;height:40%;background:radial-gradient(ellipse at center,rgba(0,0,0,.6),transparent 70%);filter:blur(10px);transform:translateZ(-1px);z-index:-1}
     @media(max-width:620px){.laptop3d{margin:0 9% 26%;transform:perspective(900px) rotateX(-16deg) rotateY(-16deg)}.lbase{border-radius:3px 3px 10px 10px}}
+
+    /* v3 tune: smaller angle, phone in front */
+    .scene{transform-style:flat!important}
+    .phone.mkp{z-index:10}
+    .laptop3d{transform:perspective(1400px) rotateX(-9deg) rotateY(-12deg);margin:0 12% 14%}
+    .laptop3d .browser.mk{transform:rotateX(6deg)}
+    .lbase{left:-5%;width:110%;aspect-ratio:16/5}
+    @media(max-width:620px){.laptop3d{margin:0 13% 16%;transform:perspective(1000px) rotateX(-9deg) rotateY(-12deg)}.scene{padding:0 0 30% 0!important}.phone.mkp{width:32%;right:0;bottom:0}}
   </style>
 </head>
 <body>
