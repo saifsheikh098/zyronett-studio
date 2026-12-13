@@ -339,6 +339,17 @@
     .laptop3d .browser.mk{transform:rotateX(6deg)}
     .lbase{left:-5%;width:110%;aspect-ratio:16/5}
     @media(max-width:620px){.laptop3d{margin:0 13% 16%;transform:perspective(1000px) rotateX(-9deg) rotateY(-12deg)}.scene{padding:0 0 30% 0!important}.phone.mkp{width:32%;right:0;bottom:0}}
+
+    /* v4: clean laptop, 2D deck (no 3D compounding) */
+    .scene{transform:none!important;transform-style:flat!important}
+    .laptop3d{transform-style:flat;transform:perspective(1600px) rotateY(-9deg) rotateX(4deg);margin:0 12% 12%}
+    .laptop3d .browser.mk{transform:none}
+    .lbase{position:relative;top:auto;left:auto;transform:none;width:auto;margin:0 -9%;aspect-ratio:16/1.6;border-radius:0 0 14px 14px;
+      clip-path:polygon(5% 0,95% 0,100% 72%,99% 100%,1% 100%,0 72%);background:linear-gradient(180deg,#c9c9cf 0%,#e9e9ee 60%,#9b9ba3 72%,#5a5a62 100%)}
+    .lbase::before{left:12%;right:12%;top:12%;height:38%;border-radius:2px}
+    .lbase::after{left:41%;width:18%;top:54%;bottom:auto;height:12%;border-radius:3px;background:#b9b9c0}
+    .laptop3d::after{top:100%;height:22%}
+    @media(max-width:620px){.laptop3d{margin:0 12% 14%;transform:perspective(1000px) rotateY(-9deg) rotateX(4deg)}.lbase{border-radius:0 0 8px 8px}}
   </style>
 </head>
 <body>
