@@ -305,6 +305,16 @@
     @media(min-width:860px){.feats{grid-template-columns:repeat(3,1fr)}}
     .feat{padding:20px}.feat .fi{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(163,230,53,.1);border:1px solid rgba(163,230,53,.3);font-size:20px;margin-bottom:12px}
     .feat h3{font-size:15px;font-weight:800}.feat p{font-size:13px;color:var(--muted);margin-top:4px}
+
+    /* real 3D laptop */
+    .laptop3d{position:relative;transform:perspective(1400px) rotateX(8deg);transform-origin:50% 100%;margin:0 6%}
+    .browser.mk{position:relative;border:0;border-radius:18px 18px 4px 4px;padding:14px 14px 18px;background:linear-gradient(180deg,#2b2d31,#141518);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 30px 60px rgba(0,0,0,.6)}
+    .browser.mk .cam{position:absolute;top:5px;left:50%;width:5px;height:5px;border-radius:50%;background:#3f3f46;transform:translateX(-50%)}
+    .browser.mk .bbar{border-radius:6px 6px 0 0}
+    .browser.mk .mkpage{border-radius:0 0 6px 6px}
+    .lbase{position:relative;height:16px;margin:0 -7%;background:linear-gradient(180deg,#d4d4d8 0%,#a1a1aa 45%,#52525b 100%);border-radius:2px 2px 16px 16px/2px 2px 14px 14px;box-shadow:0 22px 40px rgba(0,0,0,.65)}
+    .lbase span{position:absolute;top:0;left:50%;width:16%;height:6px;transform:translateX(-50%);background:#71717a;border-radius:0 0 8px 8px}
+    @media(max-width:620px){.laptop3d{margin:0 7%}.browser.mk{padding:8px 8px 11px;border-radius:12px 12px 3px 3px}.browser.mk .cam{top:2px;width:4px;height:4px}.lbase{height:10px}.lbase span{height:4px}}
   </style>
 </head>
 <body>
@@ -339,7 +349,7 @@
         <p class="note">Send your Instagram or Google Maps link. Free sample before you pay.</p>
         <div class="stage reveal" id="stage">
           <div class="scene" id="scene">
-            <div class="browser mk">
+            <div class="laptop3d"><div class="browser mk"><span class="cam"></span>
               <div class="bbar"><i></i><i></i><i></i><span>yourbusiness.com</span></div>
               <div class="mkpage">
                 <div class="mknav"><b>●</b><span></span><span></span><span></span><em>Contact</em></div>
@@ -349,6 +359,7 @@
                 <span class="mkbtn">Chat on WhatsApp</span>
               </div>
             </div>
+            <div class="lbase"><span></span></div></div>
             <div class="phone mkp"><div class="notch"></div><div class="mkscreen">
               <small>Why choose us?</small><b>Fast. Mobile.<br>Easy to contact.</b>
               <div class="mkcard"><span class="mkdot">✓</span><strong>100%</strong><em>Responsive</em></div>
