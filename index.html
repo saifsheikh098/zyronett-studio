@@ -350,6 +350,24 @@
     .lbase::after{left:41%;width:18%;top:54%;bottom:auto;height:12%;border-radius:3px;background:#b9b9c0}
     .laptop3d::after{top:100%;height:22%}
     @media(max-width:620px){.laptop3d{margin:0 12% 14%;transform:perspective(1000px) rotateY(-9deg) rotateX(4deg)}.lbase{border-radius:0 0 8px 8px}}
+
+    /* v5: real proportions — 16:10 screen, deck slightly wider than screen */
+    .laptop3d .mkpage{aspect-ratio:16/9;overflow:hidden;min-height:0}
+    .laptop3d{margin:0 9% 12%}
+    .lbase{margin:0 -6%;aspect-ratio:16/1.1}
+    @media(max-width:620px){
+      .laptop3d{margin:0 5% 16%}
+      .browser.mk{padding:6px 6px 8px}
+      .laptop3d .browser.mk .bbar{padding:4px 6px}
+      .laptop3d .mkpage{padding:4% 5%}
+      .laptop3d .mknav{margin-bottom:4%}.laptop3d .mknav span{height:4px}
+      .laptop3d .mkchip{font-size:6.5px;padding:2px 6px;margin-bottom:5px}
+      .laptop3d .mkpage h4{font-size:15px}
+      .laptop3d .mkl{height:4px;margin-top:5px}.laptop3d .mkl.s{margin-top:4px}
+      .laptop3d .mkbtn{font-size:7px;padding:4px 8px;margin-top:6px;border-radius:5px}
+      .lbase{margin:0 -5%;aspect-ratio:16/1.3}
+      .phone.mkp{width:28%}
+    }
   </style>
 </head>
 <body>
