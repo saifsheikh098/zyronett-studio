@@ -291,6 +291,15 @@
     .bars2{display:flex;align-items:flex-end;gap:4px;height:28px}.bars2 i{width:7px;border-radius:3px;background:var(--lime)}
     .bars2 i:nth-child(1){height:30%}.bars2 i:nth-child(2){height:45%}.bars2 i:nth-child(3){height:40%}.bars2 i:nth-child(4){height:70%}.bars2 i:nth-child(5){height:100%}
     @media(max-width:620px){.mini{padding:6px 8px}.mini b{font-size:10px}.mini small{font-size:8.5px}.m1{right:-2%;top:-6%}.m2{right:2%;bottom:4%}.bars2{height:18px}.bars2 i{width:5px}.mknav em{font-size:8px;padding:3px 6px}.mkchip{font-size:7.5px}.mkbtn{font-size:8px;padding:5px 9px;margin-top:8px}.mkl{height:5px;margin-top:7px}.mkp .mkscreen{border-radius:17px}.mkscreen small{font-size:7px}.mkcard{padding:7px;border-radius:10px}.mkdot{width:14px;height:14px;font-size:8px}}
+
+    /* align fix: laptop centered, phone bottom-right */
+    .stage{max-width:820px;padding:0 4%}
+    .scene{padding:0 0 14% 0!important}
+    .phone.mkp{left:auto;right:-2%;bottom:0;width:26%;transform:translateZ(80px) rotateZ(5deg)}
+    .m1{right:auto;left:-2%;top:-5%}
+    .m2{right:auto;left:2%;bottom:2%}
+    .mkpage{padding-right:30%}
+    @media(max-width:620px){.stage{padding:0 2%}.scene{padding:0 0 26% 0!important}.phone.mkp{width:34%;right:-1%;bottom:0;transform:rotateZ(5deg)}.m1{left:0;top:-8%}.m2{left:0;bottom:4%}.mkpage{padding-right:6%}}
   </style>
 </head>
 <body>
