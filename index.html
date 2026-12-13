@@ -188,6 +188,58 @@
     .bt.b{background:rgba(255,255,255,.07);color:#e4e4e7}
     .bt.a{background:var(--lime);color:#050506}
     .bt-hint{font-size:11px;color:var(--muted)}
+
+    /* ===== 3D look (2026-12-13) ===== */
+    body{background:radial-gradient(1200px 700px at 50% -10%,rgba(163,230,53,.10),transparent 60%),linear-gradient(180deg,#07090f,#050506 40%,#070a12)}
+    .h3d{padding:56px 0 40px}
+    .h3d::before{top:55%}
+    .qmark{position:absolute;right:-4vw;top:30px;font-size:clamp(320px,48vw,640px);font-weight:800;line-height:1;background:linear-gradient(160deg,rgba(163,230,53,.28),rgba(74,222,128,.04) 70%);-webkit-background-clip:text;background-clip:text;color:transparent;pointer-events:none;filter:blur(1px);transform:rotate(8deg)}
+    .kk{font-size:clamp(26px,5vw,46px);font-weight:800;letter-spacing:-.5px}
+    .hw{position:relative;display:inline-block;font-size:clamp(70px,17vw,160px);line-height:.95;font-weight:800;letter-spacing:-4px;margin:2px 0 14px;color:#fff;text-shadow:0 2px 0 #d4d4d8,0 4px 0 #a1a1aa,0 8px 0 #3f3f46,0 18px 30px rgba(0,0,0,.6)}
+    .hw .g{text-shadow:none}
+    .swoosh{position:absolute;left:4%;right:6%;bottom:-14px;width:90%;height:22px}
+    .k2s{font-size:clamp(16px,2.6vw,22px);font-weight:600;color:#e4e4e7;margin-top:10px}
+    .stage{max-width:900px;margin:56px auto 0;perspective:1600px}
+    .scene{position:relative;transform-style:preserve-3d;transform:rotateX(14deg) rotateY(-10deg);transition:transform .25s ease-out;padding:0 6% 8%}
+    .browser{display:block;border-radius:16px;overflow:hidden;background:#fff;border:3px solid rgba(163,230,53,.75);box-shadow:0 0 0 1px rgba(163,230,53,.3),0 40px 90px rgba(0,0,0,.75),0 0 80px rgba(163,230,53,.25);transform:translateZ(0)}
+    .bbar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#111;border-bottom:1px solid #222}
+    .bbar i{width:9px;height:9px;border-radius:50%;background:#3f3f46}.bbar i:first-child{background:#a3e635}
+    .bbar span{margin-left:10px;font-size:11px;color:#a1a1aa;background:#1c1c1f;padding:3px 10px;border-radius:6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+    .browser img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+    .phone{position:absolute;left:-2%;bottom:-6%;width:30%;max-width:230px;border-radius:30px;padding:8px;background:linear-gradient(145deg,#2a2a2e,#0b0b0c);border:1px solid #3f3f46;box-shadow:0 40px 70px rgba(0,0,0,.8),0 0 40px rgba(163,230,53,.2);transform:translateZ(90px) rotateZ(-12deg);animation:bob 5s ease-in-out infinite}
+    .phone img{border-radius:22px;width:100%;aspect-ratio:9/18;object-fit:cover;object-position:top}
+    .notch{position:absolute;top:12px;left:50%;width:34%;height:12px;transform:translateX(-50%);background:#000;border-radius:99px;z-index:2}
+    .pbadge{position:absolute;right:-16%;bottom:16%;background:var(--lime);color:#050506;font-weight:800;font-size:20px;line-height:1;padding:10px 14px;border-radius:14px;box-shadow:0 12px 30px rgba(163,230,53,.4);transform:translateZ(40px) rotateZ(10deg)}
+    .pbadge small{display:block;font-size:10px;letter-spacing:.5px;text-transform:uppercase}
+    @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -12px}}
+    .tag{position:absolute;display:flex;align-items:center;gap:10px;text-align:left;background:rgba(15,16,17,.92);backdrop-filter:blur(8px);border:1px solid rgba(163,230,53,.4);border-radius:14px;padding:10px 14px;box-shadow:0 18px 40px rgba(0,0,0,.6);font-size:12px;animation:float 4s ease-in-out infinite}
+    .tag b{display:block;font-size:13px}.tag small{color:var(--muted);font-size:11px;display:block}
+    .tg1{right:0;top:-8%;transform:translateZ(120px)}
+    .tg2{right:2%;bottom:2%;transform:translateZ(70px);flex-direction:column;align-items:flex-start;gap:0;animation-delay:-2s}
+    .tw{width:26px;height:26px;border-radius:50%;background:var(--lime);color:#050506;display:grid;place-items:center;font-weight:800}
+    @keyframes float{0%,100%{translate:0 0}50%{translate:0 -8px}}
+    /* floating 3D cubes */
+    .fc{position:absolute;perspective:600px;pointer-events:none;z-index:0}
+    .fc.c1{left:4%;top:110px;filter:blur(1.5px)}.fc.c2{right:6%;top:52%;filter:blur(.5px)}.fc.c3{left:10%;bottom:12%;filter:blur(4px);transform:scale(.6)}
+    .cube{--s:84px;width:var(--s);height:var(--s);position:relative;transform-style:preserve-3d;animation:tumble 14s linear infinite}
+    .c2 .cube{--s:70px;animation-duration:18s;animation-direction:reverse}
+    .cube i{position:absolute;inset:0;border-radius:16px;background:linear-gradient(145deg,#bef264,#65a30d);border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;font-style:normal;color:#ecfccb;font-size:30px;box-shadow:inset 0 0 20px rgba(0,0,0,.25)}
+    .cube .f1{transform:translateZ(calc(var(--s)/2))}.cube .f2{transform:rotateY(180deg) translateZ(calc(var(--s)/2));background:#4d7c0f}
+    .cube .f3{transform:rotateY(90deg) translateZ(calc(var(--s)/2));background:linear-gradient(145deg,#84cc16,#3f6212)}.cube .f4{transform:rotateY(-90deg) translateZ(calc(var(--s)/2));background:#65a30d}
+    .cube .f5{transform:rotateX(90deg) translateZ(calc(var(--s)/2));background:#d9f99d}.cube .f6{transform:rotateX(-90deg) translateZ(calc(var(--s)/2));background:#365314}
+    @keyframes tumble{from{transform:rotateX(-20deg) rotateY(0)}to{transform:rotateX(340deg) rotateY(360deg)}}
+    .hero .container{position:relative;z-index:2}
+    @media(max-width:620px){.fc.c1{left:-14px;top:70px;transform:scale(.6)}.fc.c2{right:-10px;top:58%;transform:scale(.55)}.fc.c3{display:none}.scene{transform:rotateX(10deg) rotateY(-6deg);padding:0 2% 12%}.phone{width:36%;left:-3%;bottom:-10%}.pbadge{font-size:14px;padding:7px 9px}.tag{padding:7px 10px}.tag b{font-size:11px}.tag small{font-size:9.5px}.tg1{top:-14%}.tg2{display:none}}
+    /* 3D cards site-wide */
+    .card{transform-style:preserve-3d;will-change:transform;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+    .card:hover{box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 40px rgba(163,230,53,.12)}
+    section h2{text-shadow:0 3px 0 rgba(255,255,255,.08),0 12px 24px rgba(0,0,0,.6)}
+    .contact3d{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:60px auto 0;border:1px solid rgba(163,230,53,.25);border-radius:20px;background:linear-gradient(180deg,rgba(163,230,53,.06),rgba(15,16,17,.6));box-shadow:0 30px 60px rgba(0,0,0,.5)}
+    .contact3d a{display:flex;align-items:center;gap:12px;padding:20px;border-right:1px solid var(--border);font-size:13px}
+    .contact3d a:last-child{border-right:0}.contact3d .ci{font-size:28px;filter:drop-shadow(0 4px 10px rgba(163,230,53,.5))}
+    .contact3d b{display:block}.contact3d small{color:var(--lime);font-size:12px}
+    @media(max-width:620px){.contact3d{grid-template-columns:1fr}.contact3d a{border-right:0;border-bottom:1px solid var(--border)}}
+    @media(prefers-reduced-motion:reduce){.cube,.phone,.tag{animation:none}}
   </style>
 </head>
 <body>
@@ -205,32 +257,32 @@
   </header>
 
   <main>
-    <div class="hero">
-      <span class="ring r1"></span><span class="ring r2"></span>
+    <div class="hero h3d">
+      <span class="qmark" aria-hidden="true">?</span>
+      <div class="fc c1" aria-hidden="true"><div class="cube"><i class="f1">▶</i><i class="f2"></i><i class="f3"></i><i class="f4"></i><i class="f5"></i><i class="f6"></i></div></div><div class="fc c2" aria-hidden="true"><div class="cube"><i class="f1">▶</i><i class="f2"></i><i class="f3"></i><i class="f4"></i><i class="f5"></i><i class="f6"></i></div></div><div class="fc c3" aria-hidden="true"><div class="cube"><i class="f1">▶</i><i class="f2"></i><i class="f3"></i><i class="f4"></i><i class="f5"></i><i class="f6"></i></div></div>
       <div class="container">
-        <div class="k">We Build <i>✦</i></div>
-        <h1 class="g">Websites</h1>
-        <div class="k2">That Build Your <b>BUSINESS</b></div>
+        <div class="kk">Still without a</div>
+        <h1 class="hw">website<span class="g">?</span><svg class="swoosh" viewBox="0 0 400 24" preserveAspectRatio="none"><path d="M4 18 Q200 0 396 14" fill="none" stroke="url(#sw)" stroke-width="6" stroke-linecap="round"/><defs><linearGradient id="sw"><stop offset="0" stop-color="#a3e635"/><stop offset="1" stop-color="#4ade80"/></linearGradient></defs></svg></h1>
+        <p class="k2s"><b class="g">ZyroNett Studio</b> builds websites that grow your business</p>
         <div class="chips">
-          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg> Mobile First</span>
-          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Fast Loading</span>
-          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.4L3 21l2.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg> WhatsApp Leads</span>
+          <span class="chip">📱 Mobile First</span><span class="chip">⚡ Fast Loading</span><span class="chip">💬 WhatsApp Leads</span>
         </div>
         <div class="btns">
           <a class="btn btn-lime" target="_blank" rel="noopener" href="https://wa.me/916391434871?text=Hi%20ZyroNett%20Studio%2C%20I%20want%20a%20free%20website%20sample%20for%20my%20business.">Get a free sample</a>
           <a class="btn btn-ghost" href="#work">See live websites</a>
         </div>
         <p class="note">Send your Instagram or Google Maps link. Free sample before you pay.</p>
-        <div class="laptop reveal">
-          <div class="toast t1"><span class="tw">✓</span><div><b>New WhatsApp lead</b><small>"Hi, I want a site visit"</small></div></div>
-          <div class="toast t2"><small>Visitors this week</small><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-          <div class="screen"><div class="mock">
-            <div class="mnav"><b>Your<em>Brand</em></b><span>Home</span><span>Services</span><span>Gallery</span><span class="mcta">Contact</span></div>
-            <div class="mbody">
-              <div class="mtxt"><h4>Your business,<br><em>online 24/7.</em></h4><p>Customers find you, see your work and message you on WhatsApp in one tap.</p><span class="mbtn">Chat on WhatsApp</span></div>
-              <div class="orb"><span></span><span></span><span></span></div>
-            </div>
-          </div></div><div class="base"></div></div>
+        <div class="stage reveal" id="stage">
+          <div class="scene" id="scene">
+            <a class="browser" href="https://royal-properties-kanpur.pages.dev" target="_blank" rel="noopener">
+              <div class="bbar"><i></i><i></i><i></i><span>royal-properties-kanpur.pages.dev</span></div>
+              <img src="project-royal-properties.jpg?v=2" alt="Royal Properties website by ZyroNett Studio">
+            </a>
+            <a class="phone" href="https://design-by-lavassa.pages.dev" target="_blank" rel="noopener"><div class="notch"></div><img src="project-design-by-lavassa.jpg" alt="Design by Lavassa website by ZyroNett Studio"><span class="pbadge">100%<small>Responsive</small></span></a>
+            <div class="tag tg1"><span class="tw">✓</span><div><b>New WhatsApp lead</b><small>"Hi, I want a site visit"</small></div></div>
+            <div class="tag tg2"><b class="g">★★★★★</b><small>Google reviews on your site</small></div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -323,6 +375,12 @@
     </div>
   </main>
 
+<div class="container"><div class="contact3d reveal">
+      <a href="#work"><span class="ci">🌐</span><div><b>See our work</b><small>Live websites</small></div></a>
+      <a href="tel:+916391434871"><span class="ci">📞</span><div><b>Call us</b><small>+91 63914 34871</small></div></a>
+      <a target="_blank" rel="noopener" href="https://wa.me/916391434871?text=Hi%20ZyroNett%20Studio%2C%20I%20want%20a%20website%20for%20my%20business."><span class="ci">💬</span><div><b>WhatsApp us</b><small>Free sample first</small></div></a>
+    </div></div>
+
   <footer>
     <div class="container foot">
       <span>© <span id="year">2026</span> ZyroNett Studio</span>
@@ -392,6 +450,15 @@
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
     document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+<script>
+  (function(){var sc=document.getElementById('scene'),st=document.getElementById('stage');if(!sc||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var base=innerWidth<620?[10,-6]:[14,-10];
+  function set(x,y){sc.style.transform='rotateX('+(base[0]-y*10)+'deg) rotateY('+(base[1]+x*14)+'deg)'}
+  addEventListener('pointermove',function(e){set(e.clientX/innerWidth-.5,e.clientY/innerHeight-.5)});
+  addEventListener('scroll',function(){var r=st.getBoundingClientRect();var p=Math.max(-1,Math.min(1,r.top/innerHeight));sc.style.transform='rotateX('+(base[0]*p+2)+'deg) rotateY('+(base[1]*p)+'deg)'},{passive:true});
+  document.querySelectorAll('.card').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(900px) rotateX('+(-y*8)+'deg) rotateY('+(x*8)+'deg) translateY(-4px)'});c.addEventListener('pointerleave',function(){c.style.transform=''})});
+  })();
   </script>
 </body>
 </html>
