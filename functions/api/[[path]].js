@@ -76,6 +76,12 @@ export async function onRequest({request,env,params,waitUntil}){
       const res=await db.prepare("INSERT INTO in_messages(user,name,text,ts) VALUES(?,?,?,?)").bind(me.username,nm,t,ts).run();
       return J({ok:true,message:{id:res.meta&&res.meta.last_row_id,user:me.username,name:nm,text:t,ts}})}
   }
+  // admin (or the sender) can delete a chat message; admin can delete an activity event
+  if(r==="chat"&&m==="DELETE"&&id){const row=await db.prepare("SELECT user FROM in_messages WHERE id=?").bind(id).first();
+    if(!row)return J({ok:true});if(me.role!=="admin"&&row.user!==me.username)return J({error:"Sirf admin ya bhejne wala"},403);
+    await db.prepare("DELETE FROM in_messages WHERE id=?").bind(id).run();return J({ok:true})}
+  if(r==="events"&&m==="DELETE"&&id){if(me.role!=="admin")return J({error:"Sirf admin"},403);
+    await db.prepare("DELETE FROM in_events WHERE id=?").bind(id).run();return J({ok:true})}
   if(r==="events"&&m==="GET"){
     if(!since){const rs=await db.prepare("SELECT id,user,name,lead_id,lead,action,old_stage,new_stage,count,ts FROM in_events ORDER BY ts DESC LIMIT 30").all();return J({events:rs.results.reverse(),now:Date.now()})}
     const rs=await db.prepare(EVQ).bind(since).all();return J({events:rs.results,now:Date.now()})}
