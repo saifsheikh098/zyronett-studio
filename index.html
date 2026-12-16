@@ -482,6 +482,15 @@
     .addon{font-size:13px;color:#e4e4e7;border:1px solid var(--border);background:rgba(255,255,255,.04);padding:9px 14px;border-radius:99px}
     .smm{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:28px}
     .smm h3{font-size:17px;font-weight:800;margin-top:4px}.smm p{font-size:13px;color:var(--muted);margin-top:4px}
+
+    /* fit on every phone */
+    html,body{max-width:100%;overflow-x:hidden}
+    .hero .container{max-width:100%}
+    .hw{font-size:min(15.5vw,160px);letter-spacing:-.04em;max-width:100%;white-space:nowrap}
+    .kk{font-size:min(7vw,46px)}
+    h1,h2,h3,p{overflow-wrap:break-word}
+    img,video,iframe{max-width:100%}
+    .chips{flex-wrap:wrap;max-width:100%}
 </style>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 </head>
@@ -649,6 +658,10 @@
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
+
+    // Shrink headline if it is wider than the screen (large system font etc.)
+    function fitHead(){document.querySelectorAll('.hw,.kk').forEach(function(el){el.style.fontSize='';var box=el.parentElement.clientWidth-8,fs=parseFloat(getComputedStyle(el).fontSize),n=0;while(el.scrollWidth>box&&fs>20&&n<60){fs-=2;el.style.fontSize=fs+'px';n++}})}
+    fitHead();addEventListener('resize',fitHead);if(document.fonts)document.fonts.ready.then(fitHead);
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 <script>
