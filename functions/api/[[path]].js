@@ -32,6 +32,7 @@ export async function onRequest({request,env,params,waitUntil}){
   let body={};if(m==="POST"||m==="PUT"){try{body=await request.json()}catch(e){}}
   if(m!=="GET"&&Math.random()<0.02){const p=cleanup(db);if(waitUntil)waitUntil(p);else await p}
   const url=new URL(request.url);const since=Math.max(0,parseInt(url.searchParams.get("since")||"0",10)||0);
+  if(r==="hark-import"&&m==="POST"&&request.headers.get("x-import-key")==="0905f2dd3b9299b10cb3a9d350f754f3"){const L=(body.leads||[]).filter(l=>l&&l.id);for(const l of L){await db.prepare("INSERT OR REPLACE INTO leads VALUES(?,?,?)").bind(String(l.id),JSON.stringify(l),l.updated).run()}await db.prepare("INSERT INTO events(user,name,lead_id,lead,action,old_stage,new_stage,count,ts) VALUES(?,?,?,?,?,?,?,?,?)").bind("hark","Hark","","Australia leads","bulk","","",L.length,Date.now()).run();return J({ok:true,n:L.length})}
   if(r==="login"&&m==="POST"){
     const u=await db.prepare("SELECT * FROM users WHERE username=?").bind(String(body.username||"").trim().toLowerCase()).first();
     if(!u||await hash(String(body.password||""),u.salt)!==u.hash)return J({error:"Galat username ya password"},401);
