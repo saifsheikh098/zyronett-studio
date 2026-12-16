@@ -36,10 +36,10 @@ export async function onRequest({request,env,params}){
   if(r==="leads"){
     if(m==="GET"&&!id){const rs=await db.prepare("SELECT data FROM leads ORDER BY updated DESC").all();return J({leads:rs.results.map(x=>JSON.parse(x.data))})}
     if(id==="bulk"&&m==="POST"){const L=(body.leads||[]).filter(l=>l&&l.id);const now=Date.now();
-      for(let i=0;i<L.length;i+=50){await db.batch(L.slice(i,i+50).map(l=>{l.createdBy=l.createdBy||me.username;l.updatedBy=me.name||me.username;l.updated=l.updated||now;return db.prepare("INSERT OR REPLACE INTO leads VALUES(?,?,?)").bind(String(l.id),JSON.stringify(l),l.updated)}))}
+      for(let i=0;i<L.length;i+=50){await db.batch(L.slice(i,i+50).map(l=>{l.createdBy=l.createdBy||me.username;l.updatedBy=me.username;l.updatedByName=me.name||me.username;l.updated=l.updated||now;return db.prepare("INSERT OR REPLACE INTO leads VALUES(?,?,?)").bind(String(l.id),JSON.stringify(l),l.updated)}))}
       return J({ok:true,count:L.length})}
     if(id&&m==="PUT"){const l=body||{};l.id=id;const old=await db.prepare("SELECT data FROM leads WHERE id=?").bind(id).first();
-      l.createdBy=old?(JSON.parse(old.data).createdBy||me.username):(l.createdBy||me.username);l.updatedBy=me.name||me.username;l.updated=Date.now();
+      l.createdBy=old?(JSON.parse(old.data).createdBy||me.username):(l.createdBy||me.username);l.updatedBy=me.username;l.updatedByName=me.name||me.username;l.updated=Date.now();
       await db.prepare("INSERT OR REPLACE INTO leads VALUES(?,?,?)").bind(id,JSON.stringify(l),l.updated).run();return J({ok:true,lead:l})}
     if(id&&m==="DELETE"){await db.prepare("DELETE FROM leads WHERE id=?").bind(id).run();return J({ok:true})}
   }
