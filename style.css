@@ -97,7 +97,7 @@ h1,h2,h3{font-family:var(--ff-h);letter-spacing:-.025em;line-height:1.15;color:v
 .sub{color:var(--muted)}
 
 /* work */
-.filters{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;margin:-4px 0 18px;scrollbar-width:none}
+.filters{display:flex;flex-wrap:wrap;gap:8px;overflow-x:auto;padding:2px 2px 12px;margin:-4px 0 18px;scrollbar-width:none}
 .filters::-webkit-scrollbar{display:none}
 .filter{flex:none;min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);color:var(--muted);font-size:.9rem;font-weight:500;transition:background .2s,color .2s,border-color .2s}
 .filter:hover{color:var(--mint);border-color:var(--sage)}
