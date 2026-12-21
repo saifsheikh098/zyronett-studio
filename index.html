@@ -1,677 +1,391 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ZyroNett Studio | Websites and Automation That Grow Your Business</title>
   <meta name="description" content="ZyroNett Studio builds websites, online stores and WhatsApp, Instagram and AI chatbot automations for growing businesses. Free sample before you pay.">
+  <meta name="theme-color" content="#051F20">
   <meta property="og:title" content="ZyroNett Studio | Websites That Build Your Business">
   <meta property="og:description" content="Fast, mobile-first websites with WhatsApp lead capture. Free sample before you pay.">
   <meta property="og:image" content="https://zyronettstudio.online/project-royal-properties.jpg">
   <link rel="icon" href="logo.png">
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root{--bg:#050506;--card:#0f1011;--border:rgba(255,255,255,.08);--lime:#a3e635;--lime2:#4ade80;--glow:rgba(163,230,53,.18);--text:#f4f4f5;--muted:#a1a1aa}
-    *{box-sizing:border-box;margin:0;padding:0;font-family:'Plus Jakarta Sans',sans-serif}
-    html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-    body{background:var(--bg);color:var(--text);line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-    a{color:inherit;text-decoration:none} img{max-width:100%;display:block}
-    .container{width:100%;max-width:1160px;margin:0 auto;padding:0 20px}
-    .g{background:linear-gradient(100deg,var(--lime) 10%,var(--lime2) 60%,#5eead4 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-
-    header{position:sticky;top:0;z-index:100;background:rgba(5,5,6,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
-    .nav{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
-    .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
-    .logo img{height:34px;width:34px;border-radius:8px;object-fit:cover}
-    .logo b{color:var(--lime)}
-    .nav-links{display:none;gap:28px;font-size:14px;font-weight:600;color:var(--muted)}
-    .nav-links a:hover{color:var(--lime)}
-    .nav-right{display:flex;align-items:center;gap:10px}
-    .pill{background:var(--lime);color:#050506;padding:9px 18px;border-radius:99px;font-weight:800;font-size:13px;transition:transform .2s,box-shadow .2s}
-    .pill:hover{transform:translateY(-1px);box-shadow:0 6px 24px var(--glow)}
-    @media(max-width:600px){.nav-right .pill{display:none}}
-    .menu-btn{width:40px;height:40px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--text);font-size:18px;cursor:pointer}
-    .mobile-nav{display:none;flex-direction:column;padding:8px 20px 18px;border-top:1px solid var(--border)}
-    .mobile-nav a{padding:12px 0;font-weight:700;color:var(--muted);border-bottom:1px solid var(--border)}
-    .mobile-nav.open{display:flex}
-    @media(min-width:860px){.nav-links{display:flex}.menu-btn,.mobile-nav{display:none!important}}
-
-    .hero{position:relative;text-align:center;padding:64px 0 30px;overflow:hidden}
-    .hero::before{content:"";position:absolute;left:50%;top:38%;width:760px;height:760px;transform:translateX(-50%);background:radial-gradient(circle,rgba(163,230,53,.22),transparent 60%);pointer-events:none;filter:blur(10px)}
-    .ring{position:absolute;border-radius:50%;border:26px solid transparent;border-top-color:rgba(163,230,53,.55);border-right-color:rgba(74,222,128,.25);filter:blur(3px);opacity:.55;pointer-events:none;animation:spin 18s linear infinite}
-    .ring.r1{width:520px;height:520px;left:-200px;top:180px}
-    .ring.r2{width:440px;height:440px;right:-170px;top:90px;animation-direction:reverse;animation-duration:24s}
-    @keyframes spin{to{transform:rotate(360deg)}}
-    .hero>*{position:relative}
-    .k{font-size:clamp(22px,4vw,34px);font-weight:700;display:inline-flex;gap:10px;align-items:center}
-    .k i{color:var(--lime);font-style:normal}
-    h1{font-size:clamp(58px,15vw,140px);line-height:.95;font-weight:800;letter-spacing:-3px;margin:6px 0 8px}
-    .k2{font-size:clamp(22px,4.4vw,40px);font-weight:600}
-    .k2 b{font-weight:800}
-    .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:26px 0 30px}
-    .chip{display:flex;align-items:center;gap:8px;padding:9px 16px;border:1px solid rgba(163,230,53,.45);border-radius:10px;background:rgba(163,230,53,.05);font-size:12.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase}
-    .chip svg{width:16px;height:16px;color:var(--lime)}
-    .btns{display:flex;flex-direction:column;gap:12px;justify-content:center}
-    @media(min-width:480px){.btns{flex-direction:row;flex-wrap:wrap}}
-    .btn{display:inline-block;text-align:center;padding:15px 26px;border-radius:12px;font-weight:800;font-size:14px;transition:transform .2s,box-shadow .2s,background .2s}
-    .btn-lime{background:var(--lime);color:#050506}
-    .btn-lime:hover{transform:translateY(-2px);box-shadow:0 10px 30px var(--glow)}
-    .btn-ghost{background:rgba(255,255,255,.05);border:1px solid var(--border);color:#fff}
-    .btn-ghost:hover{background:rgba(255,255,255,.09)}
-    .note{font-size:12.5px;color:var(--muted);margin-top:14px}
-    .laptop{max-width:820px;margin:48px auto 0;perspective:1400px}
-    .screen{background:#111;border:10px solid #1b1c1e;border-bottom-width:14px;border-radius:18px 18px 6px 6px;overflow:hidden;box-shadow:0 30px 80px rgba(163,230,53,.18),0 0 0 1px rgba(255,255,255,.06);transform:rotateX(8deg);transform-origin:bottom}
-    .screen img{width:100%;aspect-ratio:16/9;object-fit:cover}
-    .base{height:14px;margin:0 -6%;background:linear-gradient(#2a2b2e,#141516);border-radius:0 0 16px 16px}
-
-    section{padding-top:84px}
-    h2{font-size:clamp(28px,5vw,44px);font-weight:800;line-height:1.12;letter-spacing:-.6px;text-align:center}
-    .sub{color:var(--muted);font-size:15px;margin:10px auto 34px;max-width:560px;text-align:center}
-    .card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:22px;transition:border-color .25s,transform .25s}
-    .card:hover{border-color:rgba(163,230,53,.35)}
-
-    .projects{display:grid;gap:20px}
-    @media(min-width:760px){.projects{grid-template-columns:repeat(2,1fr)}}
-    @media(min-width:1000px){.projects{grid-template-columns:repeat(2,1fr);max-width:980px;margin:0 auto}}
-    .proj{padding:12px;display:flex;flex-direction:column}
-    .proj:hover{transform:translateY(-4px)}
-    .proj-img{aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--border);margin-bottom:14px;background:#000}
-    .proj-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
-    .proj:hover .proj-img img{transform:scale(1.04)}
-    .proj-meta{padding:0 6px 6px;flex:1;display:flex;flex-direction:column}
-    .kind{font-size:12px;color:var(--lime);font-weight:700}
-    .proj-meta h3{font-size:18px;font-weight:800;margin:2px 0 8px}
-    .proj-meta p{font-size:13.5px;color:var(--muted);margin-bottom:16px;flex:1}
-    .proj .btn{padding:12px 18px;font-size:13px}
-
-    .reels{display:grid;gap:20px;max-width:380px;margin:0 auto}
-    .reel{padding:12px}
-    .reel-frame{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--border);margin-bottom:14px}
-    .reel-frame iframe,.reel-frame video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
-    .reel-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
-    .play{width:58px;height:58px;border-radius:50%;border:2px solid var(--lime);display:flex;align-items:center;justify-content:center;color:var(--lime)}
-    .reel-meta{padding:0 6px 6px}
-    .reel-meta .tag{display:none}
-    .reel-meta h3{font-size:16.5px;font-weight:800;margin-bottom:4px}
-    .reel-meta p{font-size:13px;color:var(--muted)}
-    .ba-card{max-width:820px;margin:24px auto 0;padding:12px}
-    .ba-wrap{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;user-select:none;touch-action:pan-y;background:#000}
-    .ba-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-    .ba-before{clip-path:inset(0 50% 0 0)}
-    .ba-line{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--lime);transform:translateX(-1px);pointer-events:none}
-    .ba-knob{position:absolute;top:50%;left:50%;width:42px;height:42px;border-radius:50%;background:var(--lime);color:#050506;font-weight:800;display:flex;align-items:center;justify-content:center;transform:translate(-50%,-50%);box-shadow:0 0 0 6px rgba(163,230,53,.2);pointer-events:none}
-    .ba-label{position:absolute;top:12px;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:800;background:rgba(5,5,6,.75)}
-    .ba-label.l{left:12px}.ba-label.r{right:12px;color:var(--lime)}
-    .ba-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
-
-    .steps{display:grid;gap:18px}
-    @media(min-width:768px){.steps{grid-template-columns:repeat(3,1fr)}}
-    .step-n{font-size:40px;font-weight:800;color:transparent;-webkit-text-stroke:1.5px var(--lime);line-height:1;margin-bottom:12px}
-    .step h3{font-size:17px;font-weight:800;margin-bottom:6px}
-    .step p{font-size:13.5px;color:var(--muted)}
-
-    .prices{display:grid;gap:20px}
-    @media(min-width:900px){.prices{grid-template-columns:repeat(3,1fr)}}
-    .price{display:flex;flex-direction:column;position:relative}
-    .price.pop{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime),0 20px 60px rgba(163,230,53,.12);background:linear-gradient(180deg,#101408,var(--card))}
-    .pop-tag{position:absolute;top:-12px;right:20px;background:var(--lime);color:#050506;font-size:10px;font-weight:800;padding:4px 10px;border-radius:20px;text-transform:uppercase}
-    .price h3{font-size:18px;font-weight:800}
-    .price .for{font-size:13px;color:var(--muted)}
-    .amt{font-size:36px;font-weight:800;margin:12px 0 2px}
-    .amt span{font-size:13px;color:var(--muted);font-weight:500}
-    .feats{list-style:none;margin:14px 0 22px;border-top:1px solid var(--border);padding-top:16px;flex:1}
-    .feats li{font-size:13.5px;color:#d4d4d8;margin-bottom:10px;display:flex;gap:8px}
-    .feats li b{color:var(--lime)}
-    .addon{margin-top:20px;display:flex;flex-direction:column;gap:14px}
-    @media(min-width:768px){.addon{flex-direction:row;align-items:center;justify-content:space-between}}
-    .addon h3{font-size:17px;font-weight:800}
-    .addon p{font-size:13.5px;color:var(--muted)}
-
-    .faq{display:grid;gap:12px;max-width:760px;margin:0 auto}
-    details{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 18px}
-    summary{cursor:pointer;font-weight:700;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:12px}
-    summary::-webkit-details-marker{display:none}
-    summary::after{content:"+";color:var(--lime);font-weight:800;font-size:18px;line-height:1}
-    details[open] summary::after{content:"–"}
-    details p{color:var(--muted);font-size:14px;margin-top:10px}
-
-    .cta{text-align:center;padding:52px 22px;margin:84px 0 0;background:radial-gradient(circle at 50% 0,rgba(163,230,53,.18),transparent 70%),var(--card);border:1px solid rgba(163,230,53,.3);border-radius:24px}
-    .cta p{color:var(--muted);font-size:14.5px;max-width:480px;margin:12px auto 26px}
-    footer{padding:28px 0;margin-top:56px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
-    .foot{display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
-    .foot-links{display:flex;gap:20px;font-weight:600}
-    .foot-links a:hover{color:var(--lime)}
-    @media(min-width:768px){.foot{flex-direction:row;justify-content:space-between}}
-    .wa-float{position:fixed;right:18px;bottom:18px;z-index:90;width:56px;height:56px;border-radius:50%;background:var(--lime);color:#050506;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(163,230,53,.4)}
-    .wa-float svg{width:26px;height:26px}
-    .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
-    .reveal.in{opacity:1;transform:none}
-    @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.lg,.lg img,.lg::after,.ln,.ring,.orb,.orb span,.toast,.bars i{animation:none}html{scroll-behavior:auto}}
-    .laptop{position:relative}
-    .mock{aspect-ratio:16/9;background:radial-gradient(circle at 75% 55%,rgba(163,230,53,.18),transparent 55%),#07080a;padding:3% 4%;text-align:left;display:flex;flex-direction:column}
-    .mnav{display:flex;align-items:center;gap:4%;font-size:clamp(7px,1.3vw,12px);color:var(--muted);font-weight:600}
-    .mnav b{color:#fff;margin-right:auto;font-size:1.15em}.mnav em{color:var(--lime);font-style:normal}
-    .mcta{border:1px solid var(--lime);color:var(--lime);padding:.3em .9em;border-radius:99px}
-    .mbody{flex:1;display:flex;align-items:center;gap:4%}
-    .mtxt{flex:1.1}
-    .mtxt h4{font-size:clamp(15px,3.6vw,34px);line-height:1.08;font-weight:800;color:#fff}
-    .mtxt h4 em{font-style:normal;color:var(--lime)}
-    .mtxt p{font-size:clamp(7px,1.25vw,12px);color:var(--muted);margin:.8em 0 1.1em;max-width:90%}
-    .mbtn{display:inline-block;background:var(--lime);color:#050506;font-weight:800;font-size:clamp(7px,1.2vw,12px);padding:.6em 1.2em;border-radius:8px}
-    .orb{flex:1;aspect-ratio:1;max-width:42%;position:relative;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(190,255,120,.9),rgba(74,222,128,.35) 35%,rgba(10,30,10,.9) 70%);box-shadow:0 0 60px rgba(163,230,53,.45);animation:float 5s ease-in-out infinite}
-    .orb span{position:absolute;inset:-8%;border-radius:50%;border:1px dashed rgba(163,230,53,.5);animation:spin 14s linear infinite}
-    .orb span:nth-child(2){inset:-18%;border-style:dotted;animation-duration:22s;animation-direction:reverse}
-    .orb span:nth-child(3){inset:10%;border:1px solid rgba(255,255,255,.12);border-left-color:transparent;animation-duration:9s}
-    @keyframes float{50%{transform:translateY(-6%)}}
-    .toast{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;text-align:left;background:rgba(15,16,17,.9);backdrop-filter:blur(8px);border:1px solid rgba(163,230,53,.35);border-radius:14px;padding:10px 14px;box-shadow:0 12px 30px rgba(0,0,0,.5);font-size:12px;animation:float 4s ease-in-out infinite}
-    .toast b{display:block;font-size:12.5px}.toast small{color:var(--muted);font-size:11px}
-    .tw{width:28px;height:28px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
-    .t1{left:-4%;top:-8%;animation-delay:.6s}
-    .t2{right:-4%;bottom:12%;flex-direction:column;align-items:flex-start;gap:6px}
-    .bars{display:flex;align-items:flex-end;gap:4px;height:34px}
-    .bars i{width:7px;border-radius:3px;background:linear-gradient(var(--lime),var(--lime2));animation:grow 2.4s ease-in-out infinite alternate}
-    .bars i:nth-child(1){height:30%}.bars i:nth-child(2){height:45%;animation-delay:.2s}.bars i:nth-child(3){height:40%;animation-delay:.4s}.bars i:nth-child(4){height:62%;animation-delay:.6s}.bars i:nth-child(5){height:55%;animation-delay:.8s}.bars i:nth-child(6){height:80%;animation-delay:1s}.bars i:nth-child(7){height:100%;animation-delay:1.2s}
-    @keyframes grow{from{transform:scaleY(.6)}to{transform:scaleY(1)}}
-    .bars i{transform-origin:bottom}
-    @media(max-width:520px){.toast{padding:7px 10px;font-size:10px}.toast b{font-size:11px}.toast small{font-size:9.5px}.tw{width:22px;height:22px}.t1{left:0;top:-14%}.t2{right:0;bottom:-6%}.bars{height:24px}}
-    .lg{position:relative;display:block;width:38px;height:38px;border-radius:10px;padding:2px;background:conic-gradient(from 0deg,var(--lime),transparent 40%,var(--lime2) 60%,transparent 85%,var(--lime));animation:spin 4s linear infinite}
-    .lg img{width:100%;height:100%;border-radius:8px;animation:spin 4s linear infinite reverse}
-    .lg::after{content:"";position:absolute;inset:-6px;border-radius:14px;background:radial-gradient(circle,rgba(163,230,53,.35),transparent 70%);z-index:-1;animation:pulse 2.6s ease-in-out infinite}
-    @keyframes pulse{50%{opacity:.3;transform:scale(.9)}}
-    .lt{display:flex;flex-direction:column;line-height:1}
-    .ln{background:linear-gradient(90deg,#fff 0%,#fff 40%,var(--lime) 50%,#fff 60%,#fff 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3.5s linear infinite}
-    .ln b{color:var(--lime);-webkit-text-fill-color:var(--lime)}
-    .lt small{font-size:9.5px;letter-spacing:3.5px;text-transform:uppercase;color:var(--lime);font-weight:700;margin-top:4px}
-    @keyframes shine{from{background-position:100% 0}to{background-position:-150% 0}}
-    .ba-top{display:flex;justify-content:space-between;align-items:center;padding:4px 4px 12px}
-    .bt{font-size:12px;font-weight:800;letter-spacing:1px;padding:6px 12px;border-radius:8px}
-    .bt.b{background:rgba(255,255,255,.07);color:#e4e4e7}
-    .bt.a{background:var(--lime);color:#050506}
-    .bt-hint{font-size:11px;color:var(--muted)}
-
-    /* ===== 3D look (2026-12-13) ===== */
-    body{background:radial-gradient(1200px 700px at 50% -10%,rgba(163,230,53,.10),transparent 60%),linear-gradient(180deg,#07090f,#050506 40%,#070a12)}
-    .h3d{padding:56px 0 40px}
-    .h3d::before{top:55%}
-    .qmark{position:absolute;right:-4vw;top:30px;font-size:clamp(320px,48vw,640px);font-weight:800;line-height:1;background:linear-gradient(160deg,rgba(163,230,53,.28),rgba(74,222,128,.04) 70%);-webkit-background-clip:text;background-clip:text;color:transparent;pointer-events:none;filter:blur(1px);transform:rotate(8deg)}
-    .kk{font-size:clamp(26px,5vw,46px);font-weight:800;letter-spacing:-.5px}
-    .hw{position:relative;display:inline-block;font-size:clamp(70px,17vw,160px);line-height:.95;font-weight:800;letter-spacing:-4px;margin:2px 0 14px;color:#fff;text-shadow:0 2px 0 #d4d4d8,0 4px 0 #a1a1aa,0 8px 0 #3f3f46,0 18px 30px rgba(0,0,0,.6)}
-    .hw .g{text-shadow:none}
-    .swoosh{position:absolute;left:4%;right:6%;bottom:-14px;width:90%;height:22px}
-    .k2s{font-size:clamp(16px,2.6vw,22px);font-weight:600;color:#e4e4e7;margin-top:10px}
-    .stage{max-width:900px;margin:56px auto 0;perspective:1600px}
-    .scene{position:relative;transform-style:preserve-3d;transform:rotateX(14deg) rotateY(-10deg);transition:transform .25s ease-out;padding:0 6% 8%}
-    .browser{display:block;border-radius:16px;overflow:hidden;background:#fff;border:3px solid rgba(163,230,53,.75);box-shadow:0 0 0 1px rgba(163,230,53,.3),0 40px 90px rgba(0,0,0,.75),0 0 80px rgba(163,230,53,.25);transform:translateZ(0)}
-    .bbar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#111;border-bottom:1px solid #222}
-    .bbar i{width:9px;height:9px;border-radius:50%;background:#3f3f46}.bbar i:first-child{background:#a3e635}
-    .bbar span{margin-left:10px;font-size:11px;color:#a1a1aa;background:#1c1c1f;padding:3px 10px;border-radius:6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-    .browser img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
-    .phone{position:absolute;left:-2%;bottom:-6%;width:30%;max-width:230px;border-radius:30px;padding:8px;background:linear-gradient(145deg,#2a2a2e,#0b0b0c);border:1px solid #3f3f46;box-shadow:0 40px 70px rgba(0,0,0,.8),0 0 40px rgba(163,230,53,.2);transform:translateZ(90px) rotateZ(-12deg);animation:bob 5s ease-in-out infinite}
-    .phone img{border-radius:22px;width:100%;aspect-ratio:9/18;object-fit:cover;object-position:top}
-    .notch{position:absolute;top:12px;left:50%;width:34%;height:12px;transform:translateX(-50%);background:#000;border-radius:99px;z-index:2}
-    .pbadge{position:absolute;right:-16%;bottom:16%;background:var(--lime);color:#050506;font-weight:800;font-size:20px;line-height:1;padding:10px 14px;border-radius:14px;box-shadow:0 12px 30px rgba(163,230,53,.4);transform:translateZ(40px) rotateZ(10deg)}
-    .pbadge small{display:block;font-size:10px;letter-spacing:.5px;text-transform:uppercase}
-    @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -12px}}
-    .tag{position:absolute;display:flex;align-items:center;gap:10px;text-align:left;background:rgba(15,16,17,.92);backdrop-filter:blur(8px);border:1px solid rgba(163,230,53,.4);border-radius:14px;padding:10px 14px;box-shadow:0 18px 40px rgba(0,0,0,.6);font-size:12px;animation:float 4s ease-in-out infinite}
-    .tag b{display:block;font-size:13px}.tag small{color:var(--muted);font-size:11px;display:block}
-    .tg1{right:0;top:-8%;transform:translateZ(120px)}
-    .tg2{right:2%;bottom:2%;transform:translateZ(70px);flex-direction:column;align-items:flex-start;gap:0;animation-delay:-2s}
-    .tw{width:26px;height:26px;border-radius:50%;background:var(--lime);color:#050506;display:grid;place-items:center;font-weight:800}
-    @keyframes float{0%,100%{translate:0 0}50%{translate:0 -8px}}
-    /* floating 3D cubes */
-    .fc{position:absolute;perspective:600px;pointer-events:none;z-index:0}
-    .fc.c1{left:4%;top:110px;filter:blur(1.5px)}.fc.c2{right:6%;top:52%;filter:blur(.5px)}.fc.c3{left:10%;bottom:12%;filter:blur(4px);transform:scale(.6)}
-    .cube{--s:84px;width:var(--s);height:var(--s);position:relative;transform-style:preserve-3d;animation:tumble 14s linear infinite}
-    .c2 .cube{--s:70px;animation-duration:18s;animation-direction:reverse}
-    .cube i{position:absolute;inset:0;border-radius:16px;background:linear-gradient(145deg,#bef264,#65a30d);border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;font-style:normal;color:#ecfccb;font-size:30px;box-shadow:inset 0 0 20px rgba(0,0,0,.25)}
-    .cube .f1{transform:translateZ(calc(var(--s)/2))}.cube .f2{transform:rotateY(180deg) translateZ(calc(var(--s)/2));background:#4d7c0f}
-    .cube .f3{transform:rotateY(90deg) translateZ(calc(var(--s)/2));background:linear-gradient(145deg,#84cc16,#3f6212)}.cube .f4{transform:rotateY(-90deg) translateZ(calc(var(--s)/2));background:#65a30d}
-    .cube .f5{transform:rotateX(90deg) translateZ(calc(var(--s)/2));background:#d9f99d}.cube .f6{transform:rotateX(-90deg) translateZ(calc(var(--s)/2));background:#365314}
-    @keyframes tumble{from{transform:rotateX(-20deg) rotateY(0)}to{transform:rotateX(340deg) rotateY(360deg)}}
-    .hero .container{position:relative;z-index:2}
-    @media(max-width:620px){.fc.c1{left:-14px;top:70px;transform:scale(.6)}.fc.c2{right:-10px;top:58%;transform:scale(.55)}.fc.c3{display:none}.scene{transform:rotateX(10deg) rotateY(-6deg);padding:0 2% 12%}.phone{width:36%;left:-3%;bottom:-10%}.pbadge{font-size:14px;padding:7px 9px}.tag{padding:7px 10px}.tag b{font-size:11px}.tag small{font-size:9.5px}.tg1{top:-14%}.tg2{display:none}}
-    /* 3D cards site-wide */
-    .card{transform-style:preserve-3d;will-change:transform;box-shadow:0 20px 50px rgba(0,0,0,.45)}
-    .card:hover{box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 40px rgba(163,230,53,.12)}
-    section h2{text-shadow:0 3px 0 rgba(255,255,255,.08),0 12px 24px rgba(0,0,0,.6)}
-    .contact3d{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:60px auto 0;border:1px solid rgba(163,230,53,.25);border-radius:20px;background:linear-gradient(180deg,rgba(163,230,53,.06),rgba(15,16,17,.6));box-shadow:0 30px 60px rgba(0,0,0,.5)}
-    .contact3d a{display:flex;align-items:center;gap:12px;padding:20px;border-right:1px solid var(--border);font-size:13px}
-    .contact3d a:last-child{border-right:0}.contact3d .ci{font-size:28px;filter:drop-shadow(0 4px 10px rgba(163,230,53,.5))}
-    .contact3d b{display:block}.contact3d small{color:var(--lime);font-size:12px}
-    @media(max-width:620px){.contact3d{grid-template-columns:1fr}.contact3d a{border-right:0;border-bottom:1px solid var(--border)}}
-    @media(prefers-reduced-motion:reduce){.cube,.phone,.tag{animation:none}}
-
-    /* ===== Clean pass (2026-12-13) ===== */
-    .lg,.lg img,.ln{animation:none!important}.lg{background:none;padding:0}.lg::after{display:none}
-    .ln{background:none;color:#fff;-webkit-text-fill-color:#fff}
-    .hw{text-shadow:0 10px 30px rgba(0,0,0,.5);letter-spacing:-3px}
-    .h3d::before{opacity:.55}
-    .qmark{opacity:.45;filter:none;right:-6vw}
-    .h3d .note{margin-bottom:0}
-    .stage{margin-top:44px;overflow:visible;padding:0 4%}
-    .scene{padding:0 0 10% 14%}
-    .browser{border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 80px rgba(0,0,0,.7),0 0 0 6px rgba(163,230,53,.08)}
-    .phone{left:0;bottom:0;width:30%;transform:translateZ(80px) rotateZ(-6deg);box-shadow:0 30px 60px rgba(0,0,0,.75)}
-    .pbadge{right:-20%;bottom:10%;font-size:15px;padding:8px 11px;transform:translateZ(40px) rotateZ(4deg)}
-    .tag{animation:none}
-    .tg1{right:-2%;top:-6%}
-    .fc{filter:none!important;opacity:.95}
-    .fc.c1{left:auto;right:7%;top:96px;transform:scale(.7)}.fc.c2{right:auto;left:5%;top:58%;transform:scale(.6)}.fc.c3{display:none}
-    .card:hover{box-shadow:0 24px 50px rgba(0,0,0,.55)}
-    section h2{text-shadow:none}
-    @media(max-width:620px){
-      .h3d{padding-top:40px}.qmark{display:none}
-      .fc.c1{right:4px;top:18px;transform:scale(.42)}.fc.c2{display:none}
-      .stage{margin-top:34px;padding:0}
-      .scene{transform:none!important;padding:0 0 18% 18%}
-      .phone{width:38%;border-radius:22px;padding:5px;transform:rotateZ(-5deg);animation:none}.phone img{border-radius:17px}.notch{top:8px;height:8px}
-      .pbadge{right:-30%;bottom:8%;font-size:11px;padding:6px 8px}.pbadge small{font-size:8px}
-      .tg1,.tg2{display:none}
-      .bbar span{font-size:9.5px}
-    }
-
-    /* generic mockup (no client sites) */
-    .mk{background:#fff}
-    .mkpage{aspect-ratio:16/10;padding:5% 6%;text-align:left;color:#111;background:radial-gradient(circle at 85% 30%,#ecfccb,transparent 45%),#fff;position:relative}
-    .mknav{display:flex;align-items:center;gap:6%;margin-bottom:7%}.mknav b{color:#65a30d;font-size:18px}.mknav span{height:6px;width:9%;background:#e4e4e7;border-radius:9px}
-    .mknav em{margin-left:auto;font-style:normal;font-size:11px;font-weight:700;background:#111;color:#fff;padding:5px 10px;border-radius:7px}
-    .mkchip{display:inline-block;font-size:10px;font-weight:700;border:1px solid #d4d4d8;border-radius:99px;padding:3px 9px;margin-bottom:10px}
-    .mkpage h4{font-size:clamp(17px,3.6vw,34px);line-height:1.1;font-weight:800;letter-spacing:-.5px}
-    .mkpage h4 i{color:#65a30d;font-family:Georgia,serif;font-weight:700}
-    .mkl{height:7px;width:52%;background:#e4e4e7;border-radius:9px;margin-top:12px}.mkl.s{width:38%;margin-top:7px}
-    .mkbtn{display:inline-block;margin-top:14px;background:#1a2e05;color:#d9f99d;font-size:11px;font-weight:700;padding:8px 14px;border-radius:8px}
-    .mkp .mkscreen{border-radius:22px;aspect-ratio:9/18;background:linear-gradient(180deg,#fff 0 42%,#1a2e05 42%);padding:22% 10% 10%;color:#111;text-align:left;display:flex;flex-direction:column}
-    .mkscreen small{font-size:10px;color:#71717a}.mkscreen b{font-size:clamp(11px,1.8vw,16px);line-height:1.15;margin-top:4px}
-    .mkcard{margin-top:auto;background:linear-gradient(160deg,#a3e635,#3f6212);border-radius:14px;padding:12px;color:#fff;text-align:center}
-    .mkcard strong{display:block;font-size:clamp(18px,3vw,28px);line-height:1}.mkcard em{font-style:normal;font-size:9px;letter-spacing:1px;text-transform:uppercase}
-    .mkdot{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#fff;color:#3f6212;font-size:11px;font-weight:800;margin-bottom:4px}
-    .mini{position:absolute;display:flex;align-items:center;gap:8px;text-align:left;background:#0f1011;border:1px solid rgba(163,230,53,.35);border-radius:14px;padding:9px 12px;box-shadow:0 18px 40px rgba(0,0,0,.6);font-size:11px;transform:translateZ(110px)}
-    .mini b{display:block;font-size:12px}.mini small{color:var(--muted);font-size:10px;display:block}
-    .m1{right:-3%;top:8%}.m2{right:4%;bottom:6%;flex-direction:column;align-items:flex-start;gap:4px}
-    .bars2{display:flex;align-items:flex-end;gap:4px;height:28px}.bars2 i{width:7px;border-radius:3px;background:var(--lime)}
-    .bars2 i:nth-child(1){height:30%}.bars2 i:nth-child(2){height:45%}.bars2 i:nth-child(3){height:40%}.bars2 i:nth-child(4){height:70%}.bars2 i:nth-child(5){height:100%}
-    @media(max-width:620px){.mini{padding:6px 8px}.mini b{font-size:10px}.mini small{font-size:8.5px}.m1{right:-2%;top:-6%}.m2{right:2%;bottom:4%}.bars2{height:18px}.bars2 i{width:5px}.mknav em{font-size:8px;padding:3px 6px}.mkchip{font-size:7.5px}.mkbtn{font-size:8px;padding:5px 9px;margin-top:8px}.mkl{height:5px;margin-top:7px}.mkp .mkscreen{border-radius:17px}.mkscreen small{font-size:7px}.mkcard{padding:7px;border-radius:10px}.mkdot{width:14px;height:14px;font-size:8px}}
-
-    /* align fix: laptop centered, phone bottom-right */
-    .stage{max-width:820px;padding:0 4%}
-    .scene{padding:0 0 14% 0!important}
-    .phone.mkp{left:auto;right:-2%;bottom:0;width:26%;transform:translateZ(80px) rotateZ(5deg)}
-    .m1{right:auto;left:-2%;top:-5%}
-    .m2{right:auto;left:2%;bottom:2%}
-    .mkpage{padding-right:30%}
-    @media(max-width:620px){.stage{padding:0 2%}.scene{padding:0 0 26% 0!important}.phone.mkp{width:34%;right:-1%;bottom:0;transform:rotateZ(5deg)}.m1{left:0;top:-8%}.m2{left:0;bottom:4%}.mkpage{padding-right:6%}}
-
-    .feats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:26px}
-    @media(min-width:860px){.feats{grid-template-columns:repeat(3,1fr)}}
-    .feat{padding:20px}.feat .fi{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(163,230,53,.1);border:1px solid rgba(163,230,53,.3);font-size:20px;margin-bottom:12px}
-    .feat h3{font-size:15px;font-weight:800}.feat p{font-size:13px;color:var(--muted);margin-top:4px}
-
-    /* real 3D laptop */
-    .laptop3d{position:relative;transform:perspective(1400px) rotateX(8deg);transform-origin:50% 100%;margin:0 6%}
-    .browser.mk{position:relative;border:0;border-radius:18px 18px 4px 4px;padding:14px 14px 18px;background:linear-gradient(180deg,#2b2d31,#141518);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 30px 60px rgba(0,0,0,.6)}
-    .browser.mk .cam{position:absolute;top:5px;left:50%;width:5px;height:5px;border-radius:50%;background:#3f3f46;transform:translateX(-50%)}
-    .browser.mk .bbar{border-radius:6px 6px 0 0}
-    .browser.mk .mkpage{border-radius:0 0 6px 6px}
-    .lbase{position:relative;height:16px;margin:0 -7%;background:linear-gradient(180deg,#d4d4d8 0%,#a1a1aa 45%,#52525b 100%);border-radius:2px 2px 16px 16px/2px 2px 14px 14px;box-shadow:0 22px 40px rgba(0,0,0,.65)}
-    .lbase span{position:absolute;top:0;left:50%;width:16%;height:6px;transform:translateX(-50%);background:#71717a;border-radius:0 0 8px 8px}
-    @media(max-width:620px){.laptop3d{margin:0 7%}.browser.mk{padding:8px 8px 11px;border-radius:12px 12px 3px 3px}.browser.mk .cam{top:2px;width:4px;height:4px}.lbase{height:10px}.lbase span{height:4px}}
-
-    .feat .fi,.contact3d .ci{color:var(--lime)}.contact3d .ci{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(163,230,53,.1);border:1px solid rgba(163,230,53,.3);font-size:0;filter:none}
-    .chip svg{width:16px;height:16px;color:var(--lime)}
-
-    /* 3D laptop v2: angled view from above */
-    .laptop3d{position:relative;transform-style:preserve-3d;transform:perspective(1300px) rotateX(-16deg) rotateY(-18deg);transform-origin:50% 100%;margin:0 10% 22%}
-    .laptop3d .browser.mk{transform-origin:50% 100%;transform:rotateX(10deg);transform-style:preserve-3d}
-    .lbase{position:absolute;top:100%;left:-7%;width:114%;height:auto;aspect-ratio:16/6.4;margin:0;transform-origin:50% 0;transform:rotateX(90deg);border-radius:4px 4px 18px 18px;
-      background:linear-gradient(180deg,#e4e4e7,#b4b4bb);box-shadow:0 0 0 1px rgba(0,0,0,.25)}
-    .lbase::before{content:"";position:absolute;left:9%;right:9%;top:8%;height:52%;border-radius:6px;background:
-      repeating-linear-gradient(90deg,#2a2b2f 0 6.5%,transparent 6.5% 7.5%),#3f3f46;
-      -webkit-mask:repeating-linear-gradient(180deg,#000 0 17%,transparent 17% 20%);mask:repeating-linear-gradient(180deg,#000 0 17%,transparent 17% 20%)}
-    .lbase::after{content:"";position:absolute;left:38%;width:24%;bottom:8%;height:24%;border-radius:6px;background:#c4c4ca;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
-    .lbase span{display:none}
-    .laptop3d::after{content:"";position:absolute;left:-4%;right:-4%;top:118%;height:40%;background:radial-gradient(ellipse at center,rgba(0,0,0,.6),transparent 70%);filter:blur(10px);transform:translateZ(-1px);z-index:-1}
-    @media(max-width:620px){.laptop3d{margin:0 9% 26%;transform:perspective(900px) rotateX(-16deg) rotateY(-16deg)}.lbase{border-radius:3px 3px 10px 10px}}
-
-    /* v3 tune: smaller angle, phone in front */
-    .scene{transform-style:flat!important}
-    .phone.mkp{z-index:10}
-    .laptop3d{transform:perspective(1400px) rotateX(-9deg) rotateY(-12deg);margin:0 12% 14%}
-    .laptop3d .browser.mk{transform:rotateX(6deg)}
-    .lbase{left:-5%;width:110%;aspect-ratio:16/5}
-    @media(max-width:620px){.laptop3d{margin:0 13% 16%;transform:perspective(1000px) rotateX(-9deg) rotateY(-12deg)}.scene{padding:0 0 30% 0!important}.phone.mkp{width:32%;right:0;bottom:0}}
-
-    /* v4: clean laptop, 2D deck (no 3D compounding) */
-    .scene{transform:none!important;transform-style:flat!important}
-    .laptop3d{transform-style:flat;transform:perspective(1600px) rotateY(-9deg) rotateX(4deg);margin:0 12% 12%}
-    .laptop3d .browser.mk{transform:none}
-    .lbase{position:relative;top:auto;left:auto;transform:none;width:auto;margin:0 -9%;aspect-ratio:16/1.6;border-radius:0 0 14px 14px;
-      clip-path:polygon(5% 0,95% 0,100% 72%,99% 100%,1% 100%,0 72%);background:linear-gradient(180deg,#c9c9cf 0%,#e9e9ee 60%,#9b9ba3 72%,#5a5a62 100%)}
-    .lbase::before{left:12%;right:12%;top:12%;height:38%;border-radius:2px}
-    .lbase::after{left:41%;width:18%;top:54%;bottom:auto;height:12%;border-radius:3px;background:#b9b9c0}
-    .laptop3d::after{top:100%;height:22%}
-    @media(max-width:620px){.laptop3d{margin:0 12% 14%;transform:perspective(1000px) rotateY(-9deg) rotateX(4deg)}.lbase{border-radius:0 0 8px 8px}}
-
-    /* v5: real proportions — 16:10 screen, deck slightly wider than screen */
-    .laptop3d .mkpage{aspect-ratio:16/9;overflow:hidden;min-height:0}
-    .laptop3d{margin:0 9% 12%}
-    .lbase{margin:0 -6%;aspect-ratio:16/1.1}
-    @media(max-width:620px){
-      .laptop3d{margin:0 5% 16%}
-      .browser.mk{padding:6px 6px 8px}
-      .laptop3d .browser.mk .bbar{padding:4px 6px}
-      .laptop3d .mkpage{padding:4% 5%}
-      .laptop3d .mknav{margin-bottom:4%}.laptop3d .mknav span{height:4px}
-      .laptop3d .mkchip{font-size:6.5px;padding:2px 6px;margin-bottom:5px}
-      .laptop3d .mkpage h4{font-size:15px}
-      .laptop3d .mkl{height:4px;margin-top:5px}.laptop3d .mkl.s{margin-top:4px}
-      .laptop3d .mkbtn{font-size:7px;padding:4px 8px;margin-top:6px;border-radius:5px}
-      .lbase{margin:0 -5%;aspect-ratio:16/1.3}
-      .phone.mkp{width:28%}
-    }
-
-    /* v6: pro chips, clean slim base, soft site gradient */
-    body{background:
-      radial-gradient(900px 520px at 50% -6%,rgba(163,230,53,.16),transparent 62%),
-      radial-gradient(700px 600px at 100% 35%,rgba(74,222,128,.08),transparent 60%),
-      radial-gradient(700px 600px at 0% 70%,rgba(163,230,53,.07),transparent 60%),
-      radial-gradient(800px 500px at 100% 95%,rgba(74,222,128,.07),transparent 60%),
-      linear-gradient(180deg,#070a08,#050506 45%,#06090a)!important}
-    .chips{gap:8px;margin:22px 0 26px}
-    .chip{padding:7px 13px;border:1px solid rgba(255,255,255,.12);border-radius:999px;background:rgba(255,255,255,.04);font-size:12px;font-weight:600;letter-spacing:.2px;text-transform:none;color:#e4e4e7}
-    .chip svg{width:14px;height:14px;color:var(--lime)}
-    @media(max-width:620px){.chips{flex-wrap:nowrap;gap:6px}.chip{padding:6px 9px;font-size:10.5px;gap:5px;white-space:nowrap}.chip svg{width:12px;height:12px}}
-    .lbase{aspect-ratio:16/.55!important;clip-path:none!important;margin:0 -7%!important;border-radius:0 0 60% 60%/0 0 100% 100%!important;
-      background:linear-gradient(180deg,#f4f4f5 0%,#d4d4d8 40%,#8f8f97 100%)!important;box-shadow:0 18px 30px rgba(0,0,0,.55)!important}
-    .lbase::before,.lbase::after{display:none!important}
-    .lbase span{display:block!important;position:absolute;top:0;left:50%;width:15%;height:45%;transform:translateX(-50%);background:linear-gradient(180deg,#a1a1aa,#d4d4d8);border-radius:0 0 7px 7px}
-
-    /* v7: spacing, alignment, clean hero edge */
-    .hero.h3d{padding-bottom:72px}
-    .hero.h3d::before{-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
-    section{padding-top:120px;scroll-margin-top:70px}
-    section h2{margin:0 auto}
-    .sub{margin:14px auto 44px;line-height:1.6}
-    .mkp .mkscreen{overflow:hidden}
-    @media(max-width:620px){
-      section{padding-top:96px}
-      .sub{margin:12px auto 32px;font-size:14.5px;padding:0 8px}
-      .hero.h3d{padding-bottom:56px}
-      .mkscreen b{font-size:10px}
-      .phone.mkp{width:27%;right:1%;bottom:-2%}
-      .container{padding-left:20px;padding-right:20px}
-    }
-
-    /* v8: real section spacing (container padding was overriding) */
-    main section.container{padding-top:110px}
-    @media(max-width:620px){main section.container{padding-top:84px}}
-    /* v9: Saif's 3D laptop + phone component (dv-) */
-    .dv-stage{position:relative;width:min(920px,100%);margin:48px auto 0;aspect-ratio:90/54;container-type:inline-size;perspective:145cqw;perspective-origin:50% 42%;display:flex;align-items:center;justify-content:center;font-family:'Plus Jakarta Sans',-apple-system,sans-serif;text-align:left}
-    .dv-scene{position:relative;width:96cqw;height:54cqw;transform-style:preserve-3d}
-    .dv-floor{position:absolute;left:3%;right:2%;bottom:.8cqw;height:10cqw;border-radius:50%;background:radial-gradient(ellipse at 38% 52%,rgba(0,0,0,.92) 0%,rgba(130,190,0,.22) 48%,transparent 74%),radial-gradient(ellipse at 84% 58%,rgba(0,0,0,.9) 0%,rgba(159,224,0,.24) 45%,transparent 72%);filter:blur(.9cqw);pointer-events:none}
-    .dv-laptop{position:absolute;left:2.5cqw;top:3cqw;width:67.5cqw;transform-style:preserve-3d;transform:rotateY(15deg) rotateX(6deg)}
-    .dv-lid{position:relative;width:100%;aspect-ratio:16/10;border-radius:2.2cqw 2.2cqw .6cqw .6cqw;background:linear-gradient(145deg,#2d3328 0%,#0f120c 58%,#1e231a 100%);padding:1.4cqw 1.4cqw 1.55cqw;border:.18cqw solid rgba(255,255,255,.16);box-shadow:-.38cqw .16cqw 0 #1c2018,-.76cqw .32cqw 0 #12150f,-1.14cqw .48cqw 0 #090b07,0 0 4.2cqw rgba(159,224,0,.18);display:flex;flex-direction:column}
-    .dv-lid::before{content:"";position:absolute;top:.54cqw;left:50%;transform:translateX(-50%);width:.52cqw;height:.52cqw;border-radius:50%;background:#2f3828}
-    .dv-screen{position:relative;flex:1;border-radius:.9cqw;background:radial-gradient(circle at 85% 30%,#ecfccb,transparent 50%),#f8f9f6;color:#10130d;overflow:hidden;display:flex;flex-direction:column;padding:1.45cqw 2.4cqw 1.2cqw}
-    .dv-screen::after,.dv-pscreen::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.24) 0%,rgba(255,255,255,.04) 28%,transparent 52%)}
-    .dv-nav{display:flex;align-items:center;gap:2cqw;padding-bottom:1.05cqw;border-bottom:1px solid #e6eae0}
-    .dv-nav b{width:1cqw;height:1cqw;border-radius:50%;background:#77b300}
-    .dv-nav span{height:.55cqw;width:4.5cqw;border-radius:9px;background:#e4e4e7}
-    .dv-nav em{margin-left:auto;font-style:normal;padding:.45cqw 1.2cqw;border-radius:99px;background:#0f1409;color:#e6ff9e;font-size:.95cqw;font-weight:700}
-    .dv-hero{flex:1;display:flex;flex-direction:column;justify-content:center}
-    .dv-pill{align-self:flex-start;display:inline-flex;align-items:center;gap:.42cqw;padding:.32cqw .9cqw;border-radius:99px;background:#edf5d8;color:#466800;font-size:.9cqw;font-weight:700;margin-bottom:1cqw}
-    .dv-pill::before{content:"";width:.5cqw;height:.5cqw;border-radius:50%;background:#77b300}
-    .dv-h1{font-size:4cqw;line-height:1.08;font-weight:800;letter-spacing:-.03em;color:#10130d}
-    .dv-h1 em{font-family:'Playfair Display',Georgia,serif;font-style:italic;color:#6ea500;font-weight:700}
-    .dv-ln{height:.6cqw;width:48%;border-radius:9px;background:#e4e4e7;margin-top:1.3cqw}.dv-ln.s{width:34%;margin-top:.6cqw}
-    .dv-cta{align-self:flex-start;margin-top:1.6cqw;padding:.75cqw 1.6cqw;border-radius:.58cqw;background:linear-gradient(135deg,#b5f01a 0%,#83bd00 100%);color:#0e1404;font-size:1.05cqw;font-weight:800;box-shadow:0 .45cqw 1cqw rgba(131,189,0,.28)}
-    .dv-hinge{width:92%;height:.85cqw;margin:-.15cqw auto 0;border-radius:0 0 .42cqw .42cqw;background:linear-gradient(180deg,#0b0d09 0%,#262b21 100%)}
-    .dv-deckwrap{position:relative;width:100%;height:7.5cqw;transform-style:preserve-3d;perspective:75cqw;margin-top:-.4cqw}
-    .dv-deck{position:relative;width:100%;height:15.8cqw;margin:0 auto;transform-origin:top center;transform:rotateX(68deg);border-radius:.4cqw .4cqw 2cqw 2cqw;background:linear-gradient(180deg,#32382c 0%,#22261e 55%,#171a14 100%);border:.16cqw solid rgba(255,255,255,.15);padding:1.35cqw 4.8cqw 1.15cqw;display:flex;flex-direction:column;align-items:center;gap:.95cqw;box-shadow:0 .85cqw 0 #1f241b,0 1.55cqw 0 #11140e,0 2.7cqw 3.4cqw rgba(0,0,0,.85)}
-    .dv-kb{width:100%;height:7.8cqw;border-radius:.58cqw;background:#0d100a;padding:.58cqw;display:grid;grid-template-rows:repeat(4,1fr);gap:.4cqw}
-    .dv-row{display:grid;grid-template-columns:repeat(12,1fr);gap:.4cqw}
-    .dv-row.sp{grid-template-columns:1.4fr 1.2fr 4.4fr 1.2fr 1.4fr}
-    .dv-key{border-radius:.22cqw;background:linear-gradient(180deg,#272c22 0%,#171a14 100%);border-top:1px solid rgba(255,255,255,.12)}
-    .dv-pad{width:30%;height:3.8cqw;border-radius:.58cqw;background:linear-gradient(180deg,#2d3328 0%,#23281f 100%);border:.12cqw solid rgba(255,255,255,.14)}
-    .dv-notch{position:absolute;bottom:-.2cqw;left:50%;transform:translateX(-50%);width:15%;height:.68cqw;border-radius:.3cqw .3cqw 0 0;background:#141811}
-    .dv-phone{position:absolute;right:1.8cqw;bottom:2.2cqw;width:22.4cqw;aspect-ratio:9/18.6;border-radius:3.4cqw;background:linear-gradient(145deg,#3c4236 0%,#141811 50%,#2d3327 100%);padding:.72cqw;transform-style:preserve-3d;transform:rotateY(-18deg) rotateX(6deg) rotateZ(1.5deg);transform-origin:bottom center;box-shadow:.38cqw .14cqw 0 #262b21,.76cqw .28cqw 0 #191d16,1.14cqw .42cqw 0 #0e110c,-1.5cqw 2cqw 3.8cqw rgba(0,0,0,.85),0 0 2.8cqw rgba(159,224,0,.2),inset 0 0 0 .14cqw rgba(255,255,255,.28)}
-    .dv-phone::before{content:"";position:absolute;right:-.26cqw;top:23%;width:.26cqw;height:5.5cqw;border-radius:0 2px 2px 0;background:#404639}
-    .dv-phone::after{content:"";position:absolute;left:-.24cqw;top:19%;width:.24cqw;height:3.4cqw;border-radius:2px 0 0 2px;background:#353b2f;box-shadow:0 4.4cqw 0 #353b2f}
-    .dv-pscreen{position:relative;width:100%;height:100%;border-radius:2.7cqw;background:#f8f9f6;color:#10130d;overflow:hidden;display:flex;flex-direction:column}
-    .dv-ptop{padding:.95cqw 1.6cqw 1cqw;display:flex;flex-direction:column;align-items:flex-start}
-    .dv-island{align-self:center;width:5.8cqw;height:1.15cqw;border-radius:99px;background:#0a0c08;margin-bottom:2cqw}
-    .dv-ptop small{font-size:1cqw;color:#71717a;margin-bottom:.5cqw}
-    .dv-ph1{font-size:2.3cqw;line-height:1.12;font-weight:800;letter-spacing:-.025em}
-    .dv-pbottom{flex:1;margin:.6cqw .9cqw .85cqw;border-radius:1.48cqw;background:radial-gradient(circle at 50% 24%,rgba(162,232,0,.58) 0%,rgba(65,96,0,.32) 40%,transparent 74%),#060903;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.55cqw;padding:1cqw;text-align:center}
-    .dv-badge{width:3.1cqw;height:3.1cqw;border-radius:50%;background:linear-gradient(135deg,#c6ff2f,#6b9e00);box-shadow:0 0 1.6cqw rgba(166,236,0,.65);display:grid;place-items:center;color:#0e1404}
-    .dv-badge svg{width:1.7cqw;height:1.7cqw}
-    .dv-pct{font-size:3.1cqw;font-weight:800;line-height:1;letter-spacing:-.03em}
-    .dv-resp{font-size:.96cqw;letter-spacing:.12em;font-weight:600;color:#d9f59d}
-    .dv-home{width:34%;height:.36cqw;border-radius:99px;background:rgba(16,19,13,.24);margin:0 auto .48cqw}
-    .dv-stage .mini{z-index:6}.dv-stage .m1{left:0;top:0;right:auto;bottom:auto}.dv-stage .m2{left:1%;bottom:6%;right:auto;top:auto}
-    @media(hover:hover){.dv-laptop,.dv-phone{transition:transform .55s cubic-bezier(.22,1,.36,1)}.dv-stage:hover .dv-laptop{transform:rotateY(10deg) rotateX(4deg) translateY(-.6cqw)}.dv-stage:hover .dv-phone{transform:rotateY(-12deg) rotateX(4deg) rotateZ(.5deg) translateY(-.9cqw)}}
-    @media(max-width:620px){.dv-stage{margin-top:36px}.dv-stage .m1{top:-4%}.dv-stage .m2{bottom:0}}
-
-    /* v10: badges above devices, mobile fit */
-    .dv-scene{z-index:1}
-    .dv-stage .mini{position:absolute;z-index:10}
-    .dv-stage .m1{left:0;top:2%}
-    .dv-stage .m2{left:auto;right:26%;bottom:-2%;top:auto}
-    @media(max-width:620px){
-      .h3d .chips{flex-wrap:wrap!important;gap:6px!important;padding:0 4px}
-      .h3d .chip{font-size:11px!important;padding:6px 10px!important;gap:5px!important}
-      .h3d .chip svg{width:12px!important;height:12px!important}
-      .dv-stage .mini{transform:scale(.72);transform-origin:left top}
-      .dv-stage .m1{left:2%;top:-8%}
-      .dv-stage .m2{display:none}
-      .hero.h3d,.h3d .container{overflow-x:hidden}
-    }
-  
-    .pks{display:grid;gap:18px}
-    @media(min-width:768px){.pks{grid-template-columns:repeat(2,1fr)}}
-    @media(min-width:1100px){.pks{grid-template-columns:repeat(3,1fr)}}
-    .pk{display:flex;flex-direction:column;position:relative}
-    .pk h3{font-size:22px;font-weight:800;margin-top:6px}
-    .pk .btn{margin-top:auto}
-    .pk-list{list-style:none;margin:14px 0 22px;border-top:1px solid var(--border);padding-top:16px;flex:1}
-    .pk-list li{font-size:13.5px;color:#d4d4d8;margin-bottom:10px;display:flex;gap:8px}
-    .pk-list li b{color:var(--lime)}
-    .pk.pop{border-color:rgba(163,230,53,.45);box-shadow:0 0 0 1px rgba(163,230,53,.15),0 20px 60px var(--glow)}
-    .pk-badge{position:absolute;top:18px;right:18px;font-size:11px;font-weight:800;color:#0a0a0a;background:var(--lime);padding:5px 10px;border-radius:99px}
-    .fine{color:var(--muted);font-size:12px;text-align:center;margin-top:16px}
-    .addons{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-    .addon{font-size:13px;color:#e4e4e7;border:1px solid var(--border);background:rgba(255,255,255,.04);padding:9px 14px;border-radius:99px}
-    .smm{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:28px}
-    .smm h3{font-size:17px;font-weight:800;margin-top:4px}.smm p{font-size:13px;color:var(--muted);margin-top:4px}
-
-    /* fit on every phone */
-    html,body{max-width:100%;overflow-x:hidden}
-    .hero .container{max-width:100%}
-    .hw{font-size:min(15.5vw,160px);letter-spacing:-.04em;max-width:100%;white-space:nowrap}
-    .kk{font-size:min(7vw,46px)}
-    h1,h2,h3,p{overflow-wrap:break-word}
-    img,video,iframe{max-width:100%}
-    .chips{flex-wrap:wrap;max-width:100%}
-</style>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/work/royal-desktop.webp">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.03c-.24.68-1.42 1.31-1.96 1.36-.5.05-1.13.07-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.65.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.97 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.92-1.13.19-.29.38-.24.65-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.7-.17 1.38Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M7 7l10 10M17 7 7 17"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></g></symbol>
+  </svg>
 
-  <header>
-    <div class="container nav">
-      <a href="#" class="logo"><span class="lg"><img src="logo.png" alt="ZyroNett Studio"></span><span class="lt"><span class="ln">ZyroNett</span><small>Studio</small></span></a>
-      <nav class="nav-links"><a href="#work">Work</a><a href="#services">Websites</a><a href="#automation">Automation</a><a href="#faq">FAQ</a></nav>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-head">
+    <div class="wrap nav">
+      <a href="#top" class="brand" aria-label="ZyroNett Studio home">
+        <img src="logo.png" alt="" width="36" height="36">
+        <span><b>ZyroNett</b> <small>Studio</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#work">Work</a><a href="#websites">Websites</a><a href="#automation">Automation</a><a href="#process">Process</a><a href="#faq">FAQ</a>
+      </nav>
       <div class="nav-right">
-        <a class="pill" target="_blank" rel="noopener" href="https://wa.me/916391434871?text=Hi%20ZyroNett%20Studio%2C%20I%20want%20a%20website%20for%20my%20business.">WhatsApp us</a>
-        <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+        <a class="btn btn-sm btn-primary nav-cta" target="_blank" rel="noopener" href="https://wa.me/916391434871?text=Hi%20ZyroNett%20Studio%2C%20I%20want%20a%20website%20for%20my%20business."><svg class="ic"><use href="#i-wa"/></svg>WhatsApp us</a>
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav"><span></span><span></span></button>
       </div>
     </div>
-    <nav class="mobile-nav" id="mobileNav"><a href="#work">Work</a><a href="#services">Websites</a><a href="#automation">Automation</a><a href="#faq">FAQ</a></nav>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+      <a href="#work">Work</a><a href="#websites">Websites</a><a href="#automation">Automation</a><a href="#process">Process</a><a href="#faq">FAQ</a>
+    </nav>
   </header>
 
-  <main>
-    <div class="hero h3d">
-      <span class="qmark" aria-hidden="true">?</span>
-      <div class="fc c1" aria-hidden="true"><div class="cube"><i class="f1">▶</i><i class="f2"></i><i class="f3"></i><i class="f4"></i><i class="f5"></i><i class="f6"></i></div></div><div class="fc c2" aria-hidden="true"><div class="cube"><i class="f1">▶</i><i class="f2"></i><i class="f3"></i><i class="f4"></i><i class="f5"></i><i class="f6"></i></div></div><div class="fc c3" aria-hidden="true"><div class="cube"><i class="f1">▶</i><i class="f2"></i><i class="f3"></i><i class="f4"></i><i class="f5"></i><i class="f6"></i></div></div>
-      <div class="container">
-        <div class="kk">Still without a</div>
-        <h1 class="hw">website<span class="g">?</span><svg class="swoosh" viewBox="0 0 400 24" preserveAspectRatio="none"><path d="M4 18 Q200 0 396 14" fill="none" stroke="url(#sw)" stroke-width="6" stroke-linecap="round"/><defs><linearGradient id="sw"><stop offset="0" stop-color="#a3e635"/><stop offset="1" stop-color="#4ade80"/></linearGradient></defs></svg></h1>
-        <p class="k2s"><b class="g">ZyroNett Studio</b> builds websites and automations that grow your business</p>
-        <div class="chips">
-          <span class="chip"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg> Mobile First</span><span class="chip"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg> Fast Loading</span><span class="chip"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.4L3 21l2.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg> WhatsApp Leads</span>
-        </div>
-        <div class="btns">
-          <a class="btn btn-lime" target="_blank" rel="noopener" href="https://wa.me/916391434871?text=Hi%20ZyroNett%20Studio%2C%20I%20want%20a%20free%20website%20sample%20for%20my%20business.">Get a free sample</a>
-          <a class="btn btn-ghost" href="#work">See live websites</a>
-        </div>
-        <p class="note">Send your Instagram or Google Maps link. Free sample before you pay.</p>
-        <div class="dv-stage reveal" aria-hidden="true">
-          <div class="dv-scene">
-            <div class="dv-floor"></div>
-            <div class="dv-laptop">
-              <div class="dv-lid"><div class="dv-screen">
-                <div class="dv-nav"><b></b><span></span><span></span><span></span><em>Contact</em></div>
-                <div class="dv-hero"><div class="dv-pill">Trusted locally</div><div class="dv-h1">Grow Your Business<br>With A <em>Website</em></div><div class="dv-ln"></div><div class="dv-ln s"></div><div class="dv-cta">Chat on WhatsApp</div></div>
-              </div></div>
-              <div class="dv-hinge"></div>
-              <div class="dv-deckwrap"><div class="dv-deck"><div class="dv-kb"><div class="dv-row"><span class="dv-key"></span><span class="dv-key"></span><span class="dv-key"></span><span class="dv-key"></span><span class="dv-key"></span><span class="dv-key"></span><span class="dv-key"></span><span class="dv-key"></span><span class="dv-key"></span><span class="dv-key"></span><span class="dv-key"></span><span class="dv-key"></span></div><div class="dv-row"><span class="dv-key"></span><span class="dv-key"></span><span class="dv-key"></span><span class="dv-key"></span><span class="dv-key"></span><span class="dv-key"></span><span class="dv-key"></span><span class="dv-key"></span><span class="dv-key"></span><span class="dv-key"></span><span class="dv-key"></span><span class="dv-key"></span></div><div class="dv-row"><span class="dv-key"></span><span class="dv-key"></span><span class="dv-key"></span><span class="dv-key"></span><span class="dv-key"></span><span class="dv-key"></span><span class="dv-key"></span><span class="dv-key"></span><span class="dv-key"></span><span class="dv-key"></span><span class="dv-key"></span><span class="dv-key"></span></div><div class="dv-row sp"><span class="dv-key"></span><span class="dv-key"></span><span class="dv-key"></span><span class="dv-key"></span><span class="dv-key"></span></div></div><div class="dv-pad"></div><div class="dv-notch"></div></div></div>
-            </div>
-            <div class="dv-phone"><div class="dv-pscreen">
-              <div class="dv-ptop"><div class="dv-island"></div><small>Why choose us?</small><div class="dv-ph1">Fast. Mobile.<br>Easy to contact.</div></div>
-              <div class="dv-pbottom"><div class="dv-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div><div class="dv-pct">100%</div><div class="dv-resp">RESPONSIVE</div></div>
-              <div class="dv-home"></div>
-            </div></div>
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot"></span>Still without a website?</p>
+          <h1>Websites and automations that <span class="hl">grow your business.</span></h1>
+          <p class="lead">ZyroNett Studio builds fast, mobile-first websites with one-tap WhatsApp and call buttons, plus automations that capture every lead.</p>
+          <ul class="chips" aria-label="Highlights">
+            <li>Mobile first</li><li>Fast loading</li><li>WhatsApp leads</li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/916391434871?text=Hi%20ZyroNett%20Studio%2C%20I%20want%20a%20free%20website%20sample%20for%20my%20business."><svg class="ic"><use href="#i-wa"/></svg>Get a free sample</a>
+            <a class="btn btn-ghost" href="#work">See live websites</a>
           </div>
-            <div class="mini m1"><span class="tw">✓</span><div><b>New lead</b><small>via WhatsApp</small></div></div>
-            <div class="mini m2"><div class="bars2"><i></i><i></i><i></i><i></i><i></i></div><small>More visitors</small></div>
+          <p class="note">Send your Instagram or Google Maps link. Free sample before you pay.</p>
+        </div>
+
+        <figure class="hero-show">
+          <div class="devices">
+            <div class="laptop">
+              <div class="laptop-screen"><span class="cam"></span>
+                <img src="assets/work/royal-desktop.webp" alt="Royal Properties website on a laptop: Discover your perfect property in Kanpur" width="1200" height="750" fetchpriority="high">
+              </div>
+              <div class="laptop-base"></div>
+            </div>
+            <div class="phone">
+              <div class="phone-screen"><span class="island"></span>
+                <img src="assets/work/royal-mobile.webp" alt="Royal Properties website on a phone" width="390" height="844">
+              </div>
+            </div>
+          </div>
+          <figcaption class="hero-cap">
+            <div>
+              <span class="tag">Featured · Real Estate</span>
+              <b>Royal Properties, Kanpur</b>
+              <small>Listings, Google reviews and WhatsApp site-visit booking</small>
+            </div>
+            <a class="cap-link" href="https://royal-properties-kanpur.pages.dev" target="_blank" rel="noopener" aria-label="View Royal Properties live site">View live <svg class="ic"><use href="#i-arrow"/></svg></a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section class="section" id="work">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker">Our work</p>
+          <h2>Live websites we built</h2>
+          <p class="sub">Real projects, live right now. Open any one on your phone.</p>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filter projects by industry">
+          <button class="filter is-on" data-f="all" aria-pressed="true">All</button>
+          <button class="filter" data-f="realestate" aria-pressed="false">Real estate</button>
+          <button class="filter" data-f="interiors" aria-pressed="false">Interiors</button>
+          <button class="filter" data-f="venue" aria-pressed="false">Venues</button>
+          <button class="filter" data-f="retail" aria-pressed="false">Retail &amp; brands</button>
+        </div>
+
+        <div class="cases">
+          <article class="case reveal" data-cat="realestate">
+            <div class="case-media">
+              <div class="laptop sm"><div class="laptop-screen"><span class="cam"></span><img src="assets/work/royal-desktop.webp" alt="Royal Properties website, desktop view" width="1200" height="750" loading="lazy" decoding="async"></div><div class="laptop-base"></div></div>
+              <div class="phone sm"><div class="phone-screen"><span class="island"></span><img src="assets/work/royal-mobile.webp" alt="Royal Properties website, mobile view" width="390" height="844" loading="lazy" decoding="async"></div></div>
+            </div>
+            <div class="case-body">
+              <span class="tag">Real Estate · Kanpur</span>
+              <h3>Royal Properties</h3>
+              <p class="built">A property website to buy, sell and rent in Kanpur, built to turn visitors into site visits.</p>
+              <ul class="feat-list">
+                <li><svg class="ic"><use href="#i-check"/></svg>Property listings</li>
+                <li><svg class="ic"><use href="#i-check"/></svg>Google reviews</li>
+                <li><svg class="ic"><use href="#i-check"/></svg>One-tap call</li>
+                <li><svg class="ic"><use href="#i-check"/></svg>WhatsApp site-visit booking</li>
+              </ul>
+              <div class="case-actions">
+                <a class="btn btn-primary" href="https://royal-properties-kanpur.pages.dev" target="_blank" rel="noopener">View live <svg class="ic"><use href="#i-arrow"/></svg></a>
+                <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://wa.me/916391434871?text=Hi%20ZyroNett%20Studio%2C%20I%20want%20a%20real%20estate%20website%20like%20Royal%20Properties%20for%20my%20business."><svg class="ic"><use href="#i-wa"/></svg>Get similar website</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="case reveal" data-cat="interiors">
+            <div class="case-media">
+              <div class="laptop sm"><div class="laptop-screen"><span class="cam"></span><img src="assets/work/lavassa-desktop.webp" alt="Design by Lavassa website, desktop view" width="1200" height="750" loading="lazy" decoding="async"></div><div class="laptop-base"></div></div>
+              <div class="phone sm"><div class="phone-screen"><span class="island"></span><img src="assets/work/lavassa-mobile.webp" alt="Design by Lavassa website, mobile view" width="390" height="844" loading="lazy" decoding="async"></div></div>
+            </div>
+            <div class="case-body">
+              <span class="tag">Interior Designer · Kanpur</span>
+              <h3>Design by Lavassa</h3>
+              <p class="built">A luxury interiors portfolio that shows finished projects and books consultations.</p>
+              <ul class="feat-list">
+                <li><svg class="ic"><use href="#i-check"/></svg>Luxury project gallery</li>
+                <li><svg class="ic"><use href="#i-check"/></svg>Google rating</li>
+                <li><svg class="ic"><use href="#i-check"/></svg>Map and directions</li>
+                <li><svg class="ic"><use href="#i-check"/></svg>WhatsApp consultation booking</li>
+              </ul>
+              <div class="case-actions">
+                <a class="btn btn-primary" href="https://design-by-lavassa.pages.dev" target="_blank" rel="noopener">View live <svg class="ic"><use href="#i-arrow"/></svg></a>
+                <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://wa.me/916391434871?text=Hi%20ZyroNett%20Studio%2C%20I%20want%20an%20interior%20design%20website%20like%20Design%20by%20Lavassa%20for%20my%20business."><svg class="ic"><use href="#i-wa"/></svg>Get similar website</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="case reveal" data-cat="venue">
+            <div class="case-media">
+              <div class="laptop sm"><div class="laptop-screen"><span class="cam"></span><img src="assets/work/suneeta-desktop.webp" alt="The Suneeta Shukla Empire website, desktop view" width="1200" height="750" loading="lazy" decoding="async"></div><div class="laptop-base"></div></div>
+              <div class="phone sm"><div class="phone-screen"><span class="island"></span><img src="assets/work/suneeta-mobile.webp" alt="The Suneeta Shukla Empire website, mobile view" width="390" height="844" loading="lazy" decoding="async"></div></div>
+            </div>
+            <div class="case-body">
+              <span class="tag">Wedding &amp; Banquet Venue · Kanpur</span>
+              <h3>The Suneeta Shukla Empire</h3>
+              <p class="built">A venue website for a banquet hall with guest rooms, built around date enquiries.</p>
+              <ul class="feat-list">
+                <li><svg class="ic"><use href="#i-check"/></svg>Spaces and rooms</li>
+                <li><svg class="ic"><use href="#i-check"/></svg>Photo gallery</li>
+                <li><svg class="ic"><use href="#i-check"/></svg>Google reviews</li>
+                <li><svg class="ic"><use href="#i-check"/></svg>WhatsApp booking enquiry</li>
+              </ul>
+              <div class="case-actions">
+                <a class="btn btn-primary" href="https://suneeta-shukla-empire.pages.dev" target="_blank" rel="noopener">View live <svg class="ic"><use href="#i-arrow"/></svg></a>
+                <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://wa.me/916391434871?text=Hi%20ZyroNett%20Studio%2C%20I%20want%20a%20venue%20website%20like%20The%20Suneeta%20Shukla%20Empire%20for%20my%20business."><svg class="ic"><use href="#i-wa"/></svg>Get similar website</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="case reveal" data-cat="retail">
+            <div class="case-media">
+              <div class="laptop sm"><div class="laptop-screen"><span class="cam"></span><img src="assets/work/beads-desktop.webp" alt="Beads and Blooms website, desktop view" width="1200" height="750" loading="lazy" decoding="async"></div><div class="laptop-base"></div></div>
+              <div class="phone sm"><div class="phone-screen"><span class="island"></span><img src="assets/work/beads-mobile.webp" alt="Beads and Blooms website, mobile view" width="390" height="844" loading="lazy" decoding="async"></div></div>
+            </div>
+            <div class="case-body">
+              <span class="tag">Handmade Accessories Brand</span>
+              <h3>Beads &amp; Blooms</h3>
+              <p class="built">An online shop for handcrafted beaded bags, clutches and bracelets.</p>
+              <ul class="feat-list">
+                <li><svg class="ic"><use href="#i-check"/></svg>Product showcase</li>
+                <li><svg class="ic"><use href="#i-check"/></svg>Shopping cart</li>
+                <li><svg class="ic"><use href="#i-check"/></svg>Wishlist</li>
+                <li><svg class="ic"><use href="#i-check"/></svg>WhatsApp ordering</li>
+              </ul>
+              <div class="case-actions">
+                <a class="btn btn-primary" href="https://www.beadsblooms.in" target="_blank" rel="noopener">View live <svg class="ic"><use href="#i-arrow"/></svg></a>
+                <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://wa.me/916391434871?text=Hi%20ZyroNett%20Studio%2C%20I%20want%20an%20online%20store%20like%20Beads%20%26%20Blooms%20for%20my%20business."><svg class="ic"><use href="#i-wa"/></svg>Get similar website</a>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
-    </div>
-
-    <section id="work" class="container">
-      <div class="reveal"><h2>Our <span class="g">work</span></h2><p class="sub">Live websites. Tap to open.</p></div>
-      <div class="projects">
-        <a class="card proj reveal" href="https://royal-properties-kanpur.pages.dev" target="_blank" rel="noopener">
-          <div class="proj-img"><img src="project-royal-properties.jpg?v=2" alt="Royal Properties website" loading="lazy"></div>
-          <div class="proj-meta"><span class="kind">Real Estate</span><h3>Royal Properties</h3><p>Listings, Google reviews, one-tap call and WhatsApp site-visit booking.</p><span class="btn btn-ghost">View live site ↗</span></div>
-        </a>
-        <a class="card proj reveal" href="https://design-by-lavassa.pages.dev" target="_blank" rel="noopener">
-          <div class="proj-img"><img src="project-design-by-lavassa.jpg" alt="Design by Lavassa website" loading="lazy"></div>
-          <div class="proj-meta"><span class="kind">Interior Designer</span><h3>Design by Lavassa</h3><p>Luxury project gallery, Google rating, map and WhatsApp consultation booking.</p><span class="btn btn-ghost">View live site ↗</span></div>
-        </a>
-      </div>
     </section>
 
-    <section id="services" class="container">
-      <div class="reveal"><h2>Website <span class="g">packages</span></h2><p class="sub">From a simple one-page site to a full online store or portal.</p></div>
-      <div class="pks">
-        <div class="card pk reveal"><span class="kind">Single-page website</span><h3>Starter</h3><ul class="pk-list"><li><b>+</b> Home, About, Services and Contact sections</li><li><b>+</b> Mobile responsive, modern design</li><li><b>+</b> Contact form + WhatsApp button</li><li><b>+</b> Basic SEO</li></ul><a class="btn btn-ghost" target="_blank" rel="noopener" href="https://wa.me/916391434871?text=Hi%20ZyroNett%20Studio%2C%20I%20want%20a%20quote%20for%20the%20Starter%20website%20package.">Get a quote</a></div>
-        <div class="card pk reveal pop"><span class="pk-badge">Most popular</span><span class="kind">Up to 5 pages</span><h3>Business</h3><ul class="pk-list"><li><b>+</b> Modern responsive design</li><li><b>+</b> Contact form + WhatsApp</li><li><b>+</b> Better on-page SEO</li><li><b>+</b> Smooth animations, CMS on request</li></ul><a class="btn btn-lime" target="_blank" rel="noopener" href="https://wa.me/916391434871?text=Hi%20ZyroNett%20Studio%2C%20I%20want%20a%20quote%20for%20the%20Business%20website%20package.">Get a quote</a></div>
-        <div class="card pk reveal"><span class="kind">Up to 10 pages</span><h3>Professional</h3><ul class="pk-list"><li><b>+</b> Blog / CMS to post updates</li><li><b>+</b> Basic admin dashboard</li><li><b>+</b> Advanced on-page SEO</li><li><b>+</b> Advanced animations</li></ul><a class="btn btn-ghost" target="_blank" rel="noopener" href="https://wa.me/916391434871?text=Hi%20ZyroNett%20Studio%2C%20I%20want%20a%20quote%20for%20the%20Professional%20website%20package.">Get a quote</a></div>
-        <div class="card pk reveal"><span class="kind">Online store</span><h3>E-commerce</h3><ul class="pk-list"><li><b>+</b> Product management</li><li><b>+</b> Cart, checkout and payment gateway</li><li><b>+</b> Order management</li><li><b>+</b> Mobile-first storefront</li></ul><a class="btn btn-ghost" target="_blank" rel="noopener" href="https://wa.me/916391434871?text=Hi%20ZyroNett%20Studio%2C%20I%20want%20a%20quote%20for%20the%20E-commerce%20website%20package.">Get a quote</a></div>
-        <div class="card pk reveal"><span class="kind">Website, portal or web app</span><h3>Custom Portal</h3><ul class="pk-list"><li><b>+</b> Login and user roles</li><li><b>+</b> Database and dashboard</li><li><b>+</b> Built for how your business works</li><li><b>+</b> Scope agreed before we start</li></ul><a class="btn btn-ghost" target="_blank" rel="noopener" href="https://wa.me/916391434871?text=Hi%20ZyroNett%20Studio%2C%20I%20want%20a%20quote%20for%20the%20Custom%20Portal%20website%20package.">Get a quote</a></div>
-      </div>
-    </section>
-
-    <section id="automation" class="container">
-      <div class="reveal"><h2>Business <span class="g">automation</span></h2><p class="sub">Reply faster, capture every lead, and save hours every week.</p></div>
-      <div class="feats"><div class="card feat reveal"><span class="fi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.4L3 21l2.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg></span><h3>WhatsApp Automation</h3><p>Auto replies, keyword replies, simple chat flows and lead capture on WhatsApp Business API.</p></div><div class="card feat reveal"><span class="fi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></span><h3>Instagram Automation</h3><p>Auto replies to DMs and comments by keyword, so no lead waits.</p></div><div class="card feat reveal"><span class="fi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></span><h3>WhatsApp + Instagram</h3><p>Both channels set up together with the same flows and lead capture.</p></div><div class="card feat reveal"><span class="fi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 13h.01M15 13h.01"/></svg></span><h3>AI Chatbot</h3><p>A 24x7 assistant that answers your customers' questions on your website or one channel.</p></div><div class="card feat reveal"><span class="fi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg></span><h3>Lead Management</h3><p>Every enquiry captured, sorted and saved to your CRM or Google Sheet, with alerts.</p></div><div class="card feat reveal"><span class="fi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><h3>Appointment Booking</h3><p>Online booking with availability, confirmations and reminders.</p></div><div class="card feat reveal"><span class="fi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></span><h3>Custom Workflows</h3><p>Your own triggers and actions across the tools you already use.</p></div></div>
-      <p class="fine reveal">Platform approval and API eligibility apply. Messaging and subscription charges are separate.</p>
-      <div class="reveal" style="text-align:center;margin-top:22px"><a class="btn btn-lime" target="_blank" rel="noopener" href="https://wa.me/916391434871?text=Hi%20ZyroNett%20Studio%2C%20I%20want%20to%20automate%20my%20business.%20Please%20share%20details.">Automate my business</a></div>
-    </section>
-
-    <section id="addons" class="container">
-      <div class="reveal"><h2>Add-<span class="g">ons</span></h2><p class="sub">Need just one thing? Add it to any website.</p></div>
-      <div class="addons reveal"><span class="addon">Extra page</span><span class="addon">Extra section</span><span class="addon">Contact form</span><span class="addon">WhatsApp button</span><span class="addon">SEO setup</span><span class="addon">Custom animations</span><span class="addon">Blog / CMS</span><span class="addon">Payment gateway</span><span class="addon">Login system</span><span class="addon">Admin dashboard</span><span class="addon">CRM integration</span><span class="addon">Extra automation</span><span class="addon">API integration</span></div>
-      <div class="card smm reveal"><div><span class="kind">Also available</span><h3>Social media management</h3><p>Posts and page handling for your Instagram and Facebook.</p></div><a class="btn btn-ghost" target="_blank" rel="noopener" href="https://wa.me/916391434871?text=Hi%20ZyroNett%20Studio%2C%20I%20want%20to%20know%20about%20social%20media%20management.">Ask on WhatsApp</a></div>
-    </section>
-
-    <section id="process" class="container">
-      <div class="reveal"><h2>How it <span class="g">works</span></h2><p class="sub">No long calls. No lock-in.</p></div>
-      <div class="steps">
-        <div class="card step reveal"><div class="step-n">01</div><h3>Send your link</h3><p>Instagram, Google Maps or business details on WhatsApp.</p></div>
-        <div class="card step reveal"><div class="step-n">02</div><h3>Get a free sample</h3><p>We make a homepage demo from your photos before you pay.</p></div>
-        <div class="card step reveal"><div class="step-n">03</div><h3>Go live</h3><p>Approve it and your website goes live.</p></div>
-      </div>
-    </section>
-
-    <section id="features" class="container">
-      <div class="reveal"><h2>What you <span class="g">get</span></h2><p class="sub">Everything a local business needs online.</p></div>
-      <div class="feats"><div class="card feat reveal"><span class="fi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><h3>Mobile-first design</h3><p>Looks sharp on every phone.</p></div><div class="card feat reveal"><span class="fi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.4L3 21l2.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg></span><h3>WhatsApp & call buttons</h3><p>Customers reach you in one tap.</p></div><div class="card feat reveal"><span class="fi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><h3>Google Map & reviews</h3><p>Build trust before they visit.</p></div><div class="card feat reveal"><span class="fi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg></span><h3>Photo gallery</h3><p>Show your best work.</p></div><div class="card feat reveal"><span class="fi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></span><h3>Fast loading</h3><p>No waiting, no lost customers.</p></div><div class="card feat reveal"><span class="fi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span><h3>Basic SEO setup</h3><p>Get found on Google.</p></div></div>
-      <div class="reveal" style="text-align:center;margin-top:26px"><a class="btn btn-lime" target="_blank" rel="noopener" href="https://wa.me/916391434871?text=Hi%20ZyroNett%20Studio%2C%20I%20want%20a%20quote%20for%20my%20website.">Get a quote on WhatsApp</a></div>
-    </section>
-
-    <section id="faq" class="container">
-      <div class="reveal"><h2>FAQ</h2><p class="sub">Anything else? Message us on WhatsApp.</p></div>
-      <div class="faq">
-        <details class="reveal"><summary>How does the free sample work?</summary><p>Send your Instagram or Google Maps link on WhatsApp. We use your existing photos to make a free homepage demo, so you can see it before paying.</p></details>
-        <details class="reveal"><summary>What do I need to send?</summary><p>Just your Instagram, Google Maps link or business details. We handle the rest.</p></details>
-        <details class="reveal"><summary>How much does it cost?</summary><p>It depends on the package and what your business needs. Tell us on WhatsApp and we share a clear fixed price before work starts.</p></details>
-        <details class="reveal"><summary>Can you automate my WhatsApp and Instagram?</summary><p>Yes. We set up auto replies, lead capture, chatbots and booking flows. Platform approval applies, and messaging or subscription charges are paid separately.</p></details>
-        <details class="reveal"><summary>How do payments work?</summary><p>50% advance to start and 50% before final handover. Domain, hosting and paid tools are separate unless included in your quote.</p></details>
-        <details class="reveal"><summary>Do I get support after launch?</summary><p>Yes, 14 days of free fixes after delivery. New features and ongoing maintenance are quoted separately.</p></details>
-      </div>
-    </section>
-
-    <div class="container">
-      <div class="cta reveal">
-        <h2>Ready to <span class="g">grow online?</span></h2>
-        <p>Send your Instagram or Google Maps link. Get a free website sample.</p>
-        <div class="btns">
-          <a class="btn btn-lime" target="_blank" rel="noopener" href="https://wa.me/916391434871?text=Hi%20ZyroNett%20Studio%2C%20let%27s%20talk%20about%20my%20website.">Chat on WhatsApp ↗</a>
-          <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://www.instagram.com/zyronett.studio/">Instagram</a>
+    <!-- WHY -->
+    <section class="section alt" id="why">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker">Why a website</p>
+          <h2>People check you online before they call</h2>
+          <p class="sub">A clean mobile website shows your work in one place and makes contacting you one tap away.</p>
+        </div>
+        <div class="compare">
+          <div class="cmp reveal">
+            <h3>Without a website</h3>
+            <ul>
+              <li><svg class="ic"><use href="#i-x"/></svg>Your work is scattered across posts and chats</li>
+              <li><svg class="ic"><use href="#i-x"/></svg>No direct WhatsApp or call button where people look</li>
+              <li><svg class="ic"><use href="#i-x"/></svg>Harder to look established next to competitors</li>
+            </ul>
+          </div>
+          <div class="cmp good reveal">
+            <h3>With ZyroNett Studio</h3>
+            <ul>
+              <li><svg class="ic"><use href="#i-check"/></svg>Your best work in one fast, clean showcase</li>
+              <li><svg class="ic"><use href="#i-check"/></svg>One-tap WhatsApp and call buttons on every page</li>
+              <li><svg class="ic"><use href="#i-check"/></svg>Google map, reviews and basic SEO set up</li>
+            </ul>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
+
+    <!-- PACKAGES -->
+    <section class="section" id="websites">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker">Website packages</p>
+          <h2>From a one-page site to a full store or portal</h2>
+          <p class="sub">Tell us what you need on WhatsApp and get a clear fixed price before work starts.</p>
+        </div>
+        <div class="pkgs">
+          <div class="pkg reveal">
+            <span class="pkg-size">Single-page website</span><h3>Starter</h3>
+            <ul><li>Home, About, Services and Contact sections</li><li>Mobile responsive, modern design</li><li>Contact form + WhatsApp button</li><li>Basic SEO</li></ul>
+            <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://wa.me/916391434871?text=Hi%20ZyroNett%20Studio%2C%20I%20want%20a%20quote%20for%20the%20Starter%20website%20package.">Get a quote</a>
+          </div>
+          <div class="pkg pop reveal">
+            <span class="badge">Most popular</span>
+            <span class="pkg-size">Up to 5 pages</span><h3>Business</h3>
+            <ul><li>Modern responsive design</li><li>Contact form + WhatsApp</li><li>Better on-page SEO</li><li>Smooth animations, CMS on request</li></ul>
+            <a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/916391434871?text=Hi%20ZyroNett%20Studio%2C%20I%20want%20a%20quote%20for%20the%20Business%20website%20package.">Get a quote</a>
+          </div>
+          <div class="pkg reveal">
+            <span class="pkg-size">Up to 10 pages</span><h3>Professional</h3>
+            <ul><li>Blog / CMS to post updates</li><li>Basic admin dashboard</li><li>Advanced on-page SEO</li><li>Advanced animations</li></ul>
+            <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://wa.me/916391434871?text=Hi%20ZyroNett%20Studio%2C%20I%20want%20a%20quote%20for%20the%20Professional%20website%20package.">Get a quote</a>
+          </div>
+          <div class="pkg reveal">
+            <span class="pkg-size">Online store</span><h3>E-commerce</h3>
+            <ul><li>Product management</li><li>Cart, checkout and payment gateway</li><li>Order management</li><li>Mobile-first storefront</li></ul>
+            <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://wa.me/916391434871?text=Hi%20ZyroNett%20Studio%2C%20I%20want%20a%20quote%20for%20the%20E-commerce%20website%20package.">Get a quote</a>
+          </div>
+          <div class="pkg reveal">
+            <span class="pkg-size">Website, portal or web app</span><h3>Custom Portal</h3>
+            <ul><li>Login and user roles</li><li>Database and dashboard</li><li>Built for how your business works</li><li>Scope agreed before we start</li></ul>
+            <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://wa.me/916391434871?text=Hi%20ZyroNett%20Studio%2C%20I%20want%20a%20quote%20for%20the%20Custom%20Portal%20website%20package.">Get a quote</a>
+          </div>
+        </div>
+
+        <div class="included reveal">
+          <h3>Every website includes</h3>
+          <ul>
+            <li><b>Mobile-first design</b><span>Looks sharp on every phone.</span></li>
+            <li><b>WhatsApp &amp; call buttons</b><span>Customers reach you in one tap.</span></li>
+            <li><b>Google Map &amp; reviews</b><span>Build trust before they visit.</span></li>
+            <li><b>Photo gallery</b><span>Show your best work.</span></li>
+            <li><b>Fast loading</b><span>No waiting, no lost customers.</span></li>
+            <li><b>Basic SEO setup</b><span>Get found on Google.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- AUTOMATION -->
+    <section class="section alt" id="automation">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker">Business automation</p>
+          <h2>Reply faster and capture every lead</h2>
+          <p class="sub">Save hours every week with automations on the channels your customers already use.</p>
+        </div>
+        <div class="autos">
+          <div class="auto reveal"><span class="num">01</span><h3>WhatsApp Automation</h3><p>Auto replies, keyword replies, simple chat flows and lead capture on WhatsApp Business API.</p></div>
+          <div class="auto reveal"><span class="num">02</span><h3>Instagram Automation</h3><p>Auto replies to DMs and comments by keyword, so no lead waits.</p></div>
+          <div class="auto reveal"><span class="num">03</span><h3>WhatsApp + Instagram</h3><p>Both channels set up together with the same flows and lead capture.</p></div>
+          <div class="auto reveal"><span class="num">04</span><h3>AI Chatbot</h3><p>A 24x7 assistant that answers your customers' questions on your website or one channel.</p></div>
+          <div class="auto reveal"><span class="num">05</span><h3>Lead Management</h3><p>Every enquiry captured, sorted and saved to your CRM or Google Sheet, with alerts.</p></div>
+          <div class="auto reveal"><span class="num">06</span><h3>Appointment Booking</h3><p>Online booking with availability, confirmations and reminders.</p></div>
+          <div class="auto reveal"><span class="num">07</span><h3>Custom Workflows</h3><p>Your own triggers and actions across the tools you already use.</p></div>
+          <div class="auto auto-cta reveal"><h3>Want this for your business?</h3><p>Tell us your channels and we suggest the right setup.</p><a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/916391434871?text=Hi%20ZyroNett%20Studio%2C%20I%20want%20to%20automate%20my%20business.%20Please%20share%20details."><svg class="ic"><use href="#i-wa"/></svg>Automate my business</a></div>
+        </div>
+        <p class="fine">Platform approval and API eligibility apply. Messaging and subscription charges are separate.</p>
+      </div>
+    </section>
+
+    <!-- ADD-ONS -->
+    <section class="section" id="addons">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker">Add-ons</p>
+          <h2>Need just one thing?</h2>
+          <p class="sub">Add it to any website.</p>
+        </div>
+        <ul class="addons reveal">
+          <li>Extra page</li><li>Extra section</li><li>Contact form</li><li>WhatsApp button</li><li>SEO setup</li><li>Custom animations</li><li>Blog / CMS</li><li>Payment gateway</li><li>Login system</li><li>Admin dashboard</li><li>CRM integration</li><li>Extra automation</li><li>API integration</li>
+        </ul>
+        <div class="smm reveal">
+          <div><span class="tag">Also available</span><h3>Social media management</h3><p>Posts and page handling for your Instagram and Facebook.</p></div>
+          <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://wa.me/916391434871?text=Hi%20ZyroNett%20Studio%2C%20I%20want%20to%20know%20about%20social%20media%20management.">Ask on WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="section alt" id="process">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker">How it works</p>
+          <h2>Live in 3 simple steps</h2>
+          <p class="sub">No long calls. No lock-in.</p>
+        </div>
+        <ol class="steps">
+          <li class="step reveal"><span class="step-n">Step 01</span><h3>Send your link</h3><p>Instagram, Google Maps or business details on WhatsApp.</p></li>
+          <li class="step reveal"><span class="step-n">Step 02</span><h3>Get a free sample</h3><p>We make a homepage demo from your photos before you pay.</p></li>
+          <li class="step reveal"><span class="step-n">Step 03</span><h3>Go live</h3><p>Approve it and your website goes live.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="wrap narrow">
+        <div class="sec-head">
+          <p class="kicker">FAQ</p>
+          <h2>Questions, answered</h2>
+          <p class="sub">Anything else? Message us on WhatsApp.</p>
+        </div>
+        <div class="faq">
+          <details><summary>How does the free sample work?</summary><p>Send your Instagram or Google Maps link on WhatsApp. We use your existing photos to make a free homepage demo, so you can see it before paying.</p></details>
+          <details><summary>What do I need to send?</summary><p>Just your Instagram, Google Maps link or business details. We handle the rest.</p></details>
+          <details><summary>How much does it cost?</summary><p>It depends on the package and what your business needs. Tell us on WhatsApp and we share a clear fixed price before work starts.</p></details>
+          <details><summary>Can you automate my WhatsApp and Instagram?</summary><p>Yes. We set up auto replies, lead capture, chatbots and booking flows. Platform approval applies, and messaging or subscription charges are paid separately.</p></details>
+          <details><summary>How do payments work?</summary><p>50% advance to start and 50% before final handover. Domain, hosting and paid tools are separate unless included in your quote.</p></details>
+          <details><summary>Do I get support after launch?</summary><p>Yes, 14 days of free fixes after delivery. New features and ongoing maintenance are quoted separately.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section cta-sec">
+      <div class="wrap">
+        <div class="cta reveal">
+          <h2>Ready to grow online?</h2>
+          <p>Send your Instagram or Google Maps link. Get a free website sample.</p>
+          <div class="actions center">
+            <a class="btn btn-light" target="_blank" rel="noopener" href="https://wa.me/916391434871?text=Hi%20ZyroNett%20Studio%2C%20let%27s%20talk%20about%20my%20website."><svg class="ic"><use href="#i-wa"/></svg>Chat on WhatsApp</a>
+            <a class="btn btn-outline-light" target="_blank" rel="noopener" href="https://www.instagram.com/zyronett.studio/"><svg class="ic"><use href="#i-ig"/></svg>Instagram</a>
+          </div>
+        </div>
+        <div class="contact">
+          <a href="#work"><svg class="ic"><use href="#i-arrow"/></svg><b>See our work</b><small>Live websites</small></a>
+          <a href="tel:+916391434871"><svg class="ic"><use href="#i-phone"/></svg><b>Call us</b><small>+91 63914 34871</small></a>
+          <a target="_blank" rel="noopener" href="https://wa.me/916391434871?text=Hi%20ZyroNett%20Studio%2C%20I%20want%20a%20website%20for%20my%20business."><svg class="ic"><use href="#i-wa"/></svg><b>WhatsApp us</b><small>Free sample first</small></a>
+        </div>
+      </div>
+    </section>
   </main>
 
-<div class="container"><div class="contact3d reveal">
-      <a href="#work"><span class="ci"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div><b>See our work</b><small>Live websites</small></div></a>
-      <a href="tel:+916391434871"><span class="ci"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><div><b>Call us</b><small>+91 63914 34871</small></div></a>
-      <a target="_blank" rel="noopener" href="https://wa.me/916391434871?text=Hi%20ZyroNett%20Studio%2C%20I%20want%20a%20website%20for%20my%20business."><span class="ci"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.4L3 21l2.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg></span><div><b>WhatsApp us</b><small>Free sample first</small></div></a>
-    </div></div>
-
-  <footer>
-    <div class="container foot">
-      <span>© <span id="year">2026</span> ZyroNett Studio</span>
+  <footer class="site-foot">
+    <div class="wrap foot">
+      <span class="brand sm"><img src="logo.png" alt="" width="28" height="28"><span><b>ZyroNett</b> <small>Studio</small></span></span>
+      <span>© <span id="year">2026</span> ZyroNett Studio · zyronettstudio.online</span>
       <div class="foot-links"><a href="https://www.instagram.com/zyronett.studio/" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/916391434871" target="_blank" rel="noopener">WhatsApp</a></div>
     </div>
   </footer>
 
-  <a class="wa-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" href="https://wa.me/916391434871?text=Hi%20ZyroNett%20Studio%2C%20I%20want%20a%20website%20or%20automation%20for%20my%20business.">
-    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg>
-  </a>
+  <a class="wa-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" href="https://wa.me/916391434871?text=Hi%20ZyroNett%20Studio%2C%20I%20want%20a%20website%20or%20automation%20for%20my%20business."><svg class="ic"><use href="#i-wa"/></svg></a>
+  <a class="wa-bar" target="_blank" rel="noopener" href="https://wa.me/916391434871?text=Hi%20ZyroNett%20Studio%2C%20I%20want%20a%20website%20or%20automation%20for%20my%20business."><svg class="ic"><use href="#i-wa"/></svg>Chat on WhatsApp · Free sample</a>
 
-  <script>
-    // Mobile menu
-    const menuBtn = document.getElementById('menuBtn');
-    const mobileNav = document.getElementById('mobileNav');
-    menuBtn.addEventListener('click', () => {
-      const open = mobileNav.classList.toggle('open');
-      menuBtn.setAttribute('aria-expanded', String(open));
-      menuBtn.textContent = open ? '✕' : '☰';
-    });
-    mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-      mobileNav.classList.remove('open'); menuBtn.textContent = '☰'; menuBtn.setAttribute('aria-expanded', 'false');
-    }));
-
-    // Reveal on scroll
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-
-    // Shrink headline if it is wider than the screen (large system font etc.)
-    function fitHead(){document.querySelectorAll('.hw,.kk').forEach(function(el){el.style.fontSize='';var box=el.parentElement.clientWidth-8,fs=parseFloat(getComputedStyle(el).fontSize),n=0;while(el.scrollWidth>box&&fs>20&&n<60){fs-=2;el.style.fontSize=fs+'px';n++}})}
-    fitHead();addEventListener('resize',fitHead);if(document.fonts)document.fonts.ready.then(fitHead);
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
-<script>
-  (function(){var sc=document.getElementById('scene'),st=document.getElementById('stage');if(!sc||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  var base=innerWidth<620?[10,-6]:[14,-10];
-  function set(x,y){sc.style.transform='rotateX('+(base[0]-y*10)+'deg) rotateY('+(base[1]+x*14)+'deg)'}
-  addEventListener('pointermove',function(e){set(e.clientX/innerWidth-.5,e.clientY/innerHeight-.5)});
-  addEventListener('scroll',function(){var r=st.getBoundingClientRect();var p=Math.max(-1,Math.min(1,r.top/innerHeight));sc.style.transform='rotateX('+(base[0]*p+2)+'deg) rotateY('+(base[1]*p)+'deg)'},{passive:true});
-  document.querySelectorAll('.card').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(900px) rotateX('+(-y*8)+'deg) rotateY('+(x*8)+'deg) translateY(-4px)'});c.addEventListener('pointerleave',function(){c.style.transform=''})});
-  })();
-  </script>
+  <script src="script.js" defer></script>
 </body>
 </html>
