@@ -38,7 +38,7 @@ h1,h2,h3{font-family:var(--ff-h);letter-spacing:-.025em;line-height:1.15;color:v
 .site-head{position:sticky;top:0;z-index:100;background:rgba(5,31,32,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(35,83,71,.6)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
 .brand{display:flex;align-items:center;gap:10px;font-family:var(--ff-h);font-size:1.1rem;color:var(--mint)}
-.brand img{width:36px;height:36px;border-radius:10px;object-fit:cover}
+.brand img{width:36px;height:36px;object-fit:contain}
 .brand small{font-family:var(--ff-a);font-weight:500;color:var(--sage);font-size:.85rem}
 .brand.sm img{width:28px;height:28px}
 .nav-links{display:none;gap:28px;font-size:.93rem;color:var(--muted)}
